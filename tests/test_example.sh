@@ -56,6 +56,12 @@ for spec in "sitemap:1EkYue4MgZLVQRfMB:targetUrl" "noindex:ih4GenaEXJH3BKdYc:cri
   case "$out" in *"acts/$id/runs"*"\"$field\""*) pass "dry-run $alias -> $id ($field)";; *) fail "dry-run $alias";; esac
 done
 
+# 3b. examples/ wrapper passes its arguments as v2 input
+out="$(APIFY_TOKEN=t "$ROOT/examples/run_sitemap_change_feed.sh" https://example.com/sitemap.xml mykey 2>/dev/null)"
+case "$out" in *'"url"'*) pass "examples wrapper prints rows";; *) fail "examples wrapper prints rows";; esac
+grep -q '"sitemapUrl": "https://example.com/sitemap.xml", "snapshotKey": "mykey"' "$TMP/calls.log" \
+  && pass "examples wrapper input" || fail "examples wrapper input"
+
 # 4. Failed run -> exit 1, rows still printed
 rm -f "$TMP/state"
 if STUB_FINAL=FAILED APIFY_TOKEN=t "$ROOT/example.sh" noindex > "$TMP/out2.json" 2>/dev/null; then
