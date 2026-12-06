@@ -22,3 +22,7 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# ENTRAL run files (delivery contract written by Core, work notes): keep out of the public repo
+customer-test*.json
+CLAUDE.md
