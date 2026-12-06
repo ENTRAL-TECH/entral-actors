@@ -1,17 +1,18 @@
 # ENTRAL Actors
 
-Four pay-per-result [Apify](https://apify.com) Actors for website teams that ship deploys: two sitemap change feeds and two post-deploy regression checks. All four are public in the Apify Store under the account `beaming_radiance_p9c`, are priced PAY_PER_EVENT at $0.001 per dataset row (a run with 0 rows has no per-row charge), and can be called from any language over the Apify API.
+Five pay-per-result [Apify](https://apify.com) Actors for website teams that ship deploys: a sitemap change feed (two versions) and three post-deploy regression checks (noindex/robots, inquiry-entry CTA + form, inquiry-path form + submit handler). Four are public in the Apify Store under the account `beaming_radiance_p9c` at PAY_PER_EVENT $0.001 per dataset row (a run with 0 rows has no per-row charge); the fifth (`2xy3nW4Zdw8Q1gV4P`) is built and tested but not public yet, see the status note below. All can be called from any language over the Apify API.
 
-This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a description, a pay-per-result price line, a curl example and a store link.
+This README lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT, 2xy3nW4Zdw8Q1gV4P) each with a description, a pay-per-result price line, a curl example and a store link.
 
 | Actor | Actor ID | What it does | Price | Store links |
 |---|---|---|---|---|
-| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
-| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) |
-| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | Flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) |
-| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Checks that contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) |
+| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) · [console](https://console.apify.com/actors/PpOb56Wvwr1qcG9aT) |
+| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) · [console](https://console.apify.com/actors/1EkYue4MgZLVQRfMB) |
+| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | Flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) · [console](https://console.apify.com/actors/ih4GenaEXJH3BKdYc) |
+| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Checks that contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) · [console](https://console.apify.com/actors/U5WjidGzovhKI2Osk) |
+| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.002 / page *(planned; not public yet)* | [console](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P) |
 
-> **Status (checked 2026-12-06 against the public Apify API `GET /v2/acts/<id>`):** all four Actors are public, have a `latest` build, and carry the PAY_PER_EVENT price `apify-default-dataset-item` = $0.001. You need your own Apify token to run them; runs are billed to your Apify account.
+> **Status (checked 2026-12-06 against the public Apify API `GET /v2/acts/<id>`):** all four Actors are public, have a `latest` build, and carry the PAY_PER_EVENT price `apify-default-dataset-item` = $0.001. **Fifth Actor, `2xy3nW4Zdw8Q1gV4P`:** build SUCCEEDED and 3 test runs SUCCEEDED on the owner account, but it is not public yet and no pay-per-event price has been set on it; until the owner publishes it, the public API answers `GET /v2/acts/2xy3nW4Zdw8Q1gV4P` with "not found or access denied" and the curl below fails for other accounts. The $0.002 per page shown is the planned price. This note is removed when it goes live. You need your own Apify token to run the public ones; runs are billed to your Apify account.
 
 ## Quick start
 
@@ -44,6 +45,7 @@ Each script is self-contained (only `bash` and `curl`), so you can copy a single
 | `examples/run-sitemap-change-feed.sh` | `1EkYue4MgZLVQRfMB` | `{"targetUrl":"https://www.redhat.com/sitemap.xml","snapshotKey":"example"}` |
 | `examples/run-noindex-regression-check.sh` | `ih4GenaEXJH3BKdYc` | `{"criticalPages":["https://www.redhat.com/en","https://www.redhat.com/en/about"]}` |
 | `examples/run-inquiry-entry-regression.sh` | `U5WjidGzovhKI2Osk` | `{"urls":["https://httpbin.org/forms/post"],"cta":"Submit order"}` |
+| `examples/run-inquiry-path-regression-checker.sh` | `2xy3nW4Zdw8Q1gV4P` | `{"url":"https://apify.com"}` |
 
 ```bash
 export APIFY_TOKEN=your-apify-token
@@ -189,6 +191,43 @@ curl -s -X POST "https://api.apify.com/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-da
 
 ---
 
+## 5. Inquiry Path Regression Checker — `2xy3nW4Zdw8Q1gV4P`
+
+Checks that a site still has a working inquiry path after a deploy: starting from a page (usually the home page) it looks for an inquiry call-to-action, follows same-site contact / quote / demo links if the start page has no form, and reports whether an inquiry form with a submit handler (form action, JavaScript handler or form provider) is reachable. One row per start URL. Plain HTTP GET + HTML parsing: it never submits the form.
+
+> **Not public yet** (see the status note above). Planned price $0.002 per page checked.
+
+**Input**
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `url` | string, **required** | — | Start page to check (usually the home page). |
+| `urls` | array of URLs | — | Extra start pages (max 100 in total); one row per URL. |
+| `followCtaLinks` | boolean | `true` | Follow same-site CTA links to find the form. |
+| `maxPathPages` | integer 1–6 | `3` | Pages fetched per URL, start page included. |
+| `requireForm` / `requireCta` / `requireSubmitHandler` | boolean | `true` | Which checks must pass for `pass: true`. |
+| `ctaKeywords` | array of strings | — | Extra button / link texts that count as an inquiry CTA. |
+| `timeoutSecs` | integer 5–90 | `25` | Per-page timeout. |
+
+**curl**
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://apify.com"}'
+```
+
+**Output** — one row per start URL: `url`, `finalUrl`, `httpStatus`, `pageTitle`, `pass`, `status` (`pass` / `fail` / `error`), `checks` (`inquiryForm`, `cta`, `submitHandler`, each with `required` and `pass`), `inquiryPath` (pages visited), `providers`, `failures` (list of reasons), `checkedAt`, `error`. Schematic row (values illustrative):
+
+```json
+[{"url": "https://example.com/", "finalUrl": "https://example.com/", "httpStatus": 200, "pass": true, "status": "pass", "checks": {"inquiryForm": {"required": true, "pass": true}, "cta": {"required": true, "pass": true}, "submitHandler": {"required": true, "pass": true}}, "failures": [], "error": null}]
+```
+
+**Price:** PAY_PER_EVENT, planned $0.002 per page checked (not set on the Actor yet). **Console:** [console.apify.com/actors/2xy3nW4Zdw8Q1gV4P](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P)
+
+---
+
 ## Async calls (any Actor)
 
 For runs that may take longer than 300 s, start the run, poll it, then read the dataset — this is what `example.sh` does:
@@ -207,12 +246,12 @@ curl -s "https://api.apify.com/v2/datasets/DATASET_ID/items?clean=true&format=js
 
 ## Pricing
 
-All four Actors use Apify's **PAY_PER_EVENT** model at **$0.001 per result row** (per changed URL for the sitemap feeds, per page checked for the regression checks). You pay per row written to the dataset, not per run; a run with 0 rows costs $0.00. Apify platform usage is billed by Apify under your account's plan; the Store page of each Actor shows the current price.
+The four public Actors use Apify's **PAY_PER_EVENT** model at **$0.001 per result row** (per changed URL for the sitemap feeds, per page checked for the regression checks). You pay per row written to the dataset, not per run; a run with 0 rows costs $0.00. Apify platform usage is billed by Apify under your account's plan; the Store page of each Actor shows the current price. The fifth Actor (`2xy3nW4Zdw8Q1gV4P`) is planned at $0.002 per page checked once it is published.
 
 ## Tests
 
 ```bash
-tests/test_example.sh   # offline: stubs curl, checks example.sh and all 4 examples/run-*.sh scripts
+tests/test_example.sh   # offline: stubs curl, checks example.sh and all 5 examples/run-*.sh scripts
 ```
 
 ## License
