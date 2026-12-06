@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# one runnable .sh per actor
+# one runnable .sh per actor: this file is the single runnable script for its actor, see README.md for all six.
 # Inquiry Path Regression Checker (2xy3nW4Zdw8Q1gV4P) — runnable example, needs only bash and curl.
 # Console: https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P  (works once the Actor is public; see README status note)
 # Price: PAY_PER_EVENT, planned $0.002 per page checked (apify-default-dataset-item), billed to the Apify account that owns APIFY_TOKEN.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# one runnable .sh per actor
+# one runnable .sh per actor: this file is the single runnable script for its actor, see README.md for all six.
 # Sitemap Change Feed v2 (PpOb56Wvwr1qcG9aT) — runnable example, needs only bash and curl.
 # Store: https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2
 # Price: PAY_PER_EVENT, $0.001 per dataset row, billed to the Apify account that owns APIFY_TOKEN.

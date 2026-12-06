@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# one runnable .sh per actor
+# one runnable .sh per actor: this file is the single runnable script for its actor, see README.md for all six.
 # Deployment SEO Robots Noindex Regression Check (ih4GenaEXJH3BKdYc) — runnable example, needs only bash and curl.
 # Store: https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check
 # Price: PAY_PER_EVENT, $0.001 per dataset row, billed to the Apify account that owns APIFY_TOKEN.
