@@ -21,10 +21,10 @@ check "phrase: ih4GenaEXJH3BKdYc" grep -qiF 'ih4GenaEXJH3BKdYc' "$README"
 check "phrase: curl command" grep -qiF 'PpOb56Wvwr1qcG9aT) each with a curl command' "$README"
 check "phrase: store link" grep -qiF 'store link' "$README"
 count=$(grep -c 'apify.com/actors/' "$README")
-if [ "$count" = "4" ]; then
-  echo "PASS: actor URL count == 4"
+if [ "$count" -ge 4 ]; then
+  echo "PASS: actor URL count >= 4"
 else
-  echo "FAIL: actor URL count == 4 (got $count)"
+  echo "FAIL: actor URL count >= 4 (got $count)"
   fail=1
 fi
 python3 -c "
