@@ -12,6 +12,6 @@ set -euo pipefail
 
 SITEMAP_URL="${1:-https://www.redhat.com/sitemap.xml}"
 SNAPSHOT_KEY="${2:-example-$(date +%s)}"
-INPUT="$(python3 -c 'import json,sys; print(json.dumps({"sitemapUrl": sys.argv[1], "snapshotKey": sys.argv[2]}))' "$SITEMAP_URL" "$SNAPSHOT_KEY")"
+INPUT="$(python3 -c 'import json,sys; print(json.dumps({"targetUrl": sys.argv[1], "snapshotKey": sys.argv[2]}))' "$SITEMAP_URL" "$SNAPSHOT_KEY")"
 
 exec "$(dirname "$0")/../example.sh" sitemap-v2 "$INPUT"

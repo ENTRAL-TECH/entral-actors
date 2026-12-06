@@ -43,14 +43,14 @@ fi
 python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r[0]["url"]=="https://www.redhat.com/en" and r[0]["status"]=="NEW"' "$TMP/out.json" \
   && pass "stdout is the dataset JSON" || fail "stdout is the dataset JSON"
 grep -q 'acts/PpOb56Wvwr1qcG9aT/runs' "$TMP/calls.log" && pass "POSTs to the PpOb56Wvwr1qcG9aT run endpoint" || fail "POST endpoint"
-grep -q '"sitemapUrl"' "$TMP/calls.log" && pass "sends sitemapUrl input" || fail "sends sitemapUrl input"
+grep -q '"targetUrl"' "$TMP/calls.log" && pass "sends targetUrl input" || fail "sends targetUrl input"
 grep -q 'Authorization: Bearer test-token' "$TMP/calls.log" && pass "token sent as Bearer header" || fail "Bearer header"
 grep -q 'token=' "$TMP/calls.log" && fail "token must not be in the URL" || pass "token not in the URL"
 [ "$(grep -c 'actor-runs/RUN123' "$TMP/calls.log")" -ge 2 ] && pass "polls until finished" || fail "polls until finished"
 
 # 3. Every actor alias maps to its ID and input field
 for spec in "sitemap:1EkYue4MgZLVQRfMB:targetUrl" "noindex:ih4GenaEXJH3BKdYc:criticalPages" \
-            "inquiry:U5WjidGzovhKI2Osk:urls" "sitemap-v2:PpOb56Wvwr1qcG9aT:sitemapUrl"; do
+            "inquiry:U5WjidGzovhKI2Osk:urls" "sitemap-v2:PpOb56Wvwr1qcG9aT:targetUrl"; do
   IFS=: read -r alias id field <<< "$spec"
   out="$("$ROOT/example.sh" --dry-run "$alias" 2>/dev/null)"
   case "$out" in *"acts/$id/runs"*"\"$field\""*) pass "dry-run $alias -> $id ($field)";; *) fail "dry-run $alias";; esac
@@ -59,7 +59,7 @@ done
 # 3b. examples/ wrapper passes its arguments as v2 input
 out="$(APIFY_TOKEN=t "$ROOT/examples/run_sitemap_change_feed.sh" https://example.com/sitemap.xml mykey 2>/dev/null)"
 case "$out" in *'"url"'*) pass "examples wrapper prints rows";; *) fail "examples wrapper prints rows";; esac
-grep -q '"sitemapUrl": "https://example.com/sitemap.xml", "snapshotKey": "mykey"' "$TMP/calls.log" \
+grep -q '"targetUrl": "https://example.com/sitemap.xml", "snapshotKey": "mykey"' "$TMP/calls.log" \
   && pass "examples wrapper input" || fail "examples wrapper input"
 
 # 4. Failed run -> exit 1, rows still printed

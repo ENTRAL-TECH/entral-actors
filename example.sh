@@ -7,10 +7,10 @@
 #   ./example.sh --dry-run [ACTOR] [INPUT_JSON]   # print the request, call nothing
 #
 # ACTOR is a short name or an actor ID (default: sitemap-v2):
-#   sitemap-v2  PpOb56Wvwr1qcG9aT  Sitemap Change Feed v2          input: sitemapUrl, snapshotKey
+#   sitemap-v2  PpOb56Wvwr1qcG9aT  Sitemap Change Feed v2          input: targetUrl, snapshotKey
 #   sitemap     1EkYue4MgZLVQRfMB  Sitemap Change Feed (v0.7)      input: targetUrl, snapshotKey
 #   noindex     ih4GenaEXJH3BKdYc  Deployment SEO Robots Noindex   input: criticalPages
-#   inquiry     U5WjidGzovhKI2Osk  Inquiry Entry Regression Monitor input: urls
+#   inquiry     U5WjidGzovhKI2Osk  Inquiry Entry Regression Monitor input: urls, cta
 #
 # INPUT_JSON overrides the default input for that actor, e.g.
 #   ./example.sh noindex '{"criticalPages":["https://example.com/","https://example.com/pricing"]}'
@@ -36,7 +36,7 @@ STAMP="$(date +%s)"
 case "$ACTOR" in
   sitemap-v2|PpOb56Wvwr1qcG9aT)
     ACTOR_ID="PpOb56Wvwr1qcG9aT"
-    DEFAULT_INPUT="{\"sitemapUrl\": \"https://www.redhat.com/sitemap.xml\", \"snapshotKey\": \"example-${STAMP}\"}" ;;
+    DEFAULT_INPUT="{\"targetUrl\": \"https://www.redhat.com/sitemap.xml\", \"snapshotKey\": \"example-${STAMP}\"}" ;;
   sitemap|1EkYue4MgZLVQRfMB)
     ACTOR_ID="1EkYue4MgZLVQRfMB"
     DEFAULT_INPUT="{\"targetUrl\": \"https://www.redhat.com/sitemap.xml\", \"snapshotKey\": \"example-${STAMP}\"}" ;;
@@ -45,7 +45,7 @@ case "$ACTOR" in
     DEFAULT_INPUT='{"criticalPages": ["https://www.redhat.com/en", "https://www.redhat.com/en/about"]}' ;;
   inquiry|U5WjidGzovhKI2Osk)
     ACTOR_ID="U5WjidGzovhKI2Osk"
-    DEFAULT_INPUT='{"urls": ["https://www.redhat.com/en/contact"]}' ;;
+    DEFAULT_INPUT='{"urls": ["https://httpbin.org/forms/post"], "cta": "Submit order"}' ;;
   -h|--help)
     sed -n '2,21p' "$0"; exit 0 ;;
   *)
