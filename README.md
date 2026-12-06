@@ -2,7 +2,8 @@
 
 Four pay-per-result [Apify](https://apify.com) Actors for website teams that ship deploys: two sitemap change feeds and two post-deploy regression checks. All four are public in the Apify Store under the account `beaming_radiance_p9c`, are priced PAY_PER_EVENT at $0.001 per dataset row (a run with 0 rows has no per-row charge), and can be called from any language over the Apify API.
 
-This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a curl command, a pay-per-result price and a store link.
+This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a description, a pay-per-result price line, a curl example and a store link.
+
 | Actor | Actor ID | What it does | Price | Store links |
 |---|---|---|---|---|
 | [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
@@ -31,7 +32,24 @@ export APIFY_TOKEN=your-apify-token    # free token: https://console.apify.com/s
 ./example.sh --dry-run noindex                            # print the request only; no token, no cost
 ```
 
-Exit code is `0` when the run `SUCCEEDED`, `1` otherwise. `examples/run_sitemap_change_feed.sh [SITEMAP_URL] [SNAPSHOT_KEY]` is a shortcut for the first Actor.
+Exit code is `0` when the run `SUCCEEDED`, `1` otherwise.
+
+### One script per Actor (`examples/`)
+
+Each script is self-contained (only `bash` and `curl`), so you can copy a single file. It takes an optional input JSON as its only argument, calls `run-sync-get-dataset-items` with your token in the `Authorization` header, and prints the rows as a JSON array. `--dry-run` prints the request without calling anything.
+
+| Script | Actor ID | Default input |
+|---|---|---|
+| `examples/run-sitemap-change-feed-v2.sh` | `PpOb56Wvwr1qcG9aT` | `{"targetUrl":"https://www.redhat.com/sitemap.xml","snapshotKey":"example"}` |
+| `examples/run-sitemap-change-feed.sh` | `1EkYue4MgZLVQRfMB` | `{"targetUrl":"https://www.redhat.com/sitemap.xml","snapshotKey":"example"}` |
+| `examples/run-noindex-regression-check.sh` | `ih4GenaEXJH3BKdYc` | `{"criticalPages":["https://www.redhat.com/en","https://www.redhat.com/en/about"]}` |
+| `examples/run-inquiry-entry-regression.sh` | `U5WjidGzovhKI2Osk` | `{"urls":["https://httpbin.org/forms/post"],"cta":"Submit order"}` |
+
+```bash
+export APIFY_TOKEN=your-apify-token
+./examples/run-noindex-regression-check.sh '{"criticalPages":["https://example.com/","https://example.com/pricing"]}' > rows.json
+./examples/run-inquiry-entry-regression.sh --dry-run      # shows the exact request; no token, no cost
+```
 
 Each curl command below uses the live Apify endpoint `run-sync-get-dataset-items`: it starts the run, waits for it (up to 300 s), and returns the dataset rows as a JSON array in one request. For longer runs use the three-step flow in [Async calls](#async-calls-any-actor).
 
@@ -72,7 +90,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-da
 [{"url": "https://example.com/page-a", "status": "UPDATED", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://store.apify.com/actors/PpOb56Wvwr1qcG9aT)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed-v2](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2)
 
 ## 2. Sitemap Change Feed — `1EkYue4MgZLVQRfMB`
 
@@ -98,7 +116,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-da
 
 **Output:** same fields as v2 (`url`, `status`, `previousLastmod`, `currentLastmod`, `changefreq`, `priority`).
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://store.apify.com/actors/1EkYue4MgZLVQRfMB)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed](https://apify.com/beaming_radiance_p9c/sitemap-change-feed)
 
 ## 3. Deployment SEO Robots Noindex Regression Check — `ih4GenaEXJH3BKdYc`
 
@@ -136,7 +154,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-da
 [{"url": "https://www.redhat.com/en", "status": "ok", "http_status": 200, "robots_disallowed": false, "noindex": false, "noindex_source": null, "robots_txt_http_status": 200, "evidence": "HTTP 200 from https://www.redhat.com/en; robots.txt HTTP 200: allowed; no noindex found"}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [store](https://store.apify.com/actors/ih4GenaEXJH3BKdYc)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check)
 
 ## 4. Inquiry Entry Regression Monitor — `U5WjidGzovhKI2Osk`
 
@@ -167,7 +185,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-da
 [{"url": "https://example.com/contact", "checked_at": "2026-12-06T00:00:00+00:00", "expected_cta": "Contact us", "expected_form_selector": "form", "ok": true, "http_status": 200, "content_type": "text/html", "cta_found": true, "cta_match_type": "text", "form_found": true, "form_count": 1, "errors": []}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [store](https://store.apify.com/actors/U5WjidGzovhKI2Osk)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor)
 
 ---
 
@@ -194,7 +212,7 @@ All four Actors use Apify's **PAY_PER_EVENT** model at **$0.001 per result row**
 ## Tests
 
 ```bash
-tests/test_example.sh   # offline: stubs curl, checks example.sh end-to-end for all 4 actors
+tests/test_example.sh   # offline: stubs curl, checks example.sh and all 4 examples/run-*.sh scripts
 ```
 
 ## License
