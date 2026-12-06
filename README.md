@@ -6,10 +6,10 @@ This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 
 | Actor | Actor ID | What it does | Price | Store links |
 |---|---|---|---|---|
-| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store.apify.com/actors/sitemap-change-feed-v2](https://store.apify.com/actors/sitemap-change-feed-v2) |
-| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff, earlier v0.7 line; input field `targetUrl` | $0.001 / row | [store.apify.com/actors/sitemap-change-feed](https://store.apify.com/actors/sitemap-change-feed) *(listing pending)* |
-| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | Flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store.apify.com/actors/deployment-seo-robots-noindex-regression-check](https://store.apify.com/actors/deployment-seo-robots-noindex-regression-check) *(listing pending)* |
-| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Checks that contact / inquiry pages still have their call-to-action and a form | $0.001 / page | [store.apify.com/actors/inquiry-entry-regression-monitor](https://store.apify.com/actors/inquiry-entry-regression-monitor) *(listing pending)* |
+| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://store.apify.com/actors/sitemap-change-feed-v2) |
+| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff, earlier v0.7 line; input field `targetUrl` | $0.001 / row | [store](https://store.apify.com/actors/sitemap-change-feed) *(listing pending)* |
+| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | Flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://store.apify.com/actors/deployment-seo-robots-noindex-regression-check) *(listing pending)* |
+| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Checks that contact / inquiry pages still have their call-to-action and a form | $0.001 / page | [store](https://store.apify.com/actors/inquiry-entry-regression-monitor) *(listing pending)* |
 
 > **Availability.** Sitemap Change Feed v2 (`PpOb56Wvwr1qcG9aT`) is published in the Apify Store. The other three Store listings are not public yet; until they are, the Apify API answers calls to those IDs with an error instead of starting a run. This README is updated when each listing goes live.
 
@@ -71,7 +71,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-da
 [{"url": "https://example.com/page-a", "status": "UPDATED", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** https://store.apify.com/actors/sitemap-change-feed-v2
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://store.apify.com/actors/sitemap-change-feed-v2)
 
 ## 2. Sitemap Change Feed — `1EkYue4MgZLVQRfMB`
 
@@ -97,7 +97,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-da
 
 **Output:** same fields as v2 (`url`, `status`, `previousLastmod`, `currentLastmod`, `changefreq`, `priority`).
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** https://store.apify.com/actors/sitemap-change-feed *(listing pending)*
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://store.apify.com/actors/sitemap-change-feed) *(listing pending)*
 
 ## 3. Deployment SEO Robots Noindex Regression Check — `ih4GenaEXJH3BKdYc`
 
@@ -135,7 +135,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-da
 [{"url": "https://www.redhat.com/en", "status": "ok", "http_status": 200, "robots_disallowed": false, "noindex": false, "noindex_source": null, "robots_txt_http_status": 200, "evidence": "HTTP 200 from https://www.redhat.com/en; robots.txt HTTP 200: allowed; no noindex found"}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** https://store.apify.com/actors/deployment-seo-robots-noindex-regression-check *(listing pending)*
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [store](https://store.apify.com/actors/deployment-seo-robots-noindex-regression-check) *(listing pending)*
 
 ## 4. Inquiry Entry Regression Monitor — `U5WjidGzovhKI2Osk`
 
