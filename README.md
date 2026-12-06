@@ -1,18 +1,19 @@
 # ENTRAL Actors
 
-Five pay-per-result [Apify](https://apify.com) Actors for website teams that ship deploys: a sitemap change feed (two versions) and three post-deploy regression checks (noindex/robots, inquiry-entry CTA + form, inquiry-path form + submit handler). Four are public in the Apify Store under the account `beaming_radiance_p9c` at PAY_PER_EVENT $0.001 per dataset row (a run with 0 rows has no per-row charge); the fifth (`2xy3nW4Zdw8Q1gV4P`) is built and tested but not public yet, see the status note below. All can be called from any language over the Apify API.
+Six pay-per-result [Apify](https://apify.com) Actors for website teams that ship deploys: **sitemap monitor** / sitemap change feed (two versions), **SSL expiry check**, **robots.txt audit** + noindex regression check, and two **deployment regression** checks for inquiry / contact forms. All six are public in the Apify Store under the account `beaming_radiance_p9c`. Five carry the PAY_PER_EVENT price $0.001 per dataset row (a run with 0 rows has no per-row charge); the SSL monitor has no price set yet, see the status note. Every Actor can be called from any language over the Apify API with one curl command.
 
-This README lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT, 2xy3nW4Zdw8Q1gV4P) each with a description, a pay-per-result price line, a curl example and a store link.
+This README lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT, 2xy3nW4Zdw8Q1gV4P, plus the new ssl-cert actor ID once available) with curl commands — the ssl-cert actor is now available as `br1hCJllBRJPWFM9c`, so the table below has six rows, each with its ID, a one-line description, its PAY_PER_EVENT price, an Apify Store link and a curl command in the numbered section.
 
-| Actor | Actor ID | What it does | Price | Store links |
+| Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Store links |
 |---|---|---|---|---|
-| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) · [console](https://console.apify.com/actors/PpOb56Wvwr1qcG9aT) |
+| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Sitemap monitor: diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) · [console](https://console.apify.com/actors/PpOb56Wvwr1qcG9aT) |
 | [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) · [console](https://console.apify.com/actors/1EkYue4MgZLVQRfMB) |
-| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | Flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) · [console](https://console.apify.com/actors/ih4GenaEXJH3BKdYc) |
-| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Checks that contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) · [console](https://console.apify.com/actors/U5WjidGzovhKI2Osk) |
-| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.002 / page *(planned; not public yet)* | [console](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P) |
+| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | robots.txt audit: flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) · [console](https://console.apify.com/actors/ih4GenaEXJH3BKdYc) |
+| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Deployment regression check: contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) · [console](https://console.apify.com/actors/U5WjidGzovhKI2Osk) |
+| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker) · [console](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P) |
+| [SSL Certificate Expiry Monitor](#6-ssl-certificate-expiry-monitor--br1hcjllbrjpwfm9c) | `br1hCJllBRJPWFM9c` | SSL expiry check: per-domain TLS certificate expiry date, days remaining, issuer, chain validity and TLS protocol | no price set yet (planned $0.001 / domain) | [store](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor) · [console](https://console.apify.com/actors/br1hCJllBRJPWFM9c) |
 
-> **Status (checked 2026-12-06 against the public Apify API `GET /v2/acts/<id>`):** all four Actors are public, have a `latest` build, and carry the PAY_PER_EVENT price `apify-default-dataset-item` = $0.001. **Fifth Actor, `2xy3nW4Zdw8Q1gV4P`:** build SUCCEEDED and 3 test runs SUCCEEDED on the owner account, but it is not public yet and no pay-per-event price has been set on it; until the owner publishes it, the public API answers `GET /v2/acts/2xy3nW4Zdw8Q1gV4P` with "not found or access denied" and the curl below fails for other accounts. The $0.002 per page shown is the planned price. This note is removed when it goes live. You need your own Apify token to run the public ones; runs are billed to your Apify account.
+> **Status (checked 2026-12-06 against the public Apify API `GET /v2/acts/<id>`):** all six Actors are public. Five carry the PAY_PER_EVENT price `apify-default-dataset-item` = $0.001. The SSL Certificate Expiry Monitor (`br1hCJllBRJPWFM9c`) is public with a SUCCEEDED build and test runs, but no pay-per-event price is set on it yet: until it is, a run has no per-row charge (only Apify platform usage). The planned price is $0.001 per domain row; this note is updated when it is set. You need your own Apify token; runs are billed to your Apify account.
 
 ## Quick start
 
@@ -31,6 +32,7 @@ export APIFY_TOKEN=your-apify-token    # free token: https://console.apify.com/s
 ./example.sh noindex '{"criticalPages":["https://example.com/","https://example.com/pricing"]}'   # ih4GenaEXJH3BKdYc
 ./example.sh inquiry '{"urls":["https://example.com/contact"],"cta":"Contact us"}'                 # U5WjidGzovhKI2Osk
 ./example.sh --dry-run noindex                            # print the request only; no token, no cost
+./examples/run-ssl-cert-expiry-monitor.sh '{"domains":["example.com"]}'                           # br1hCJllBRJPWFM9c
 ```
 
 Exit code is `0` when the run `SUCCEEDED`, `1` otherwise.
@@ -46,6 +48,7 @@ Each script is self-contained (only `bash` and `curl`), so you can copy a single
 | `examples/run-noindex-regression-check.sh` | `ih4GenaEXJH3BKdYc` | `{"criticalPages":["https://www.redhat.com/en","https://www.redhat.com/en/about"]}` |
 | `examples/run-inquiry-entry-regression.sh` | `U5WjidGzovhKI2Osk` | `{"urls":["https://httpbin.org/forms/post"],"cta":"Submit order"}` |
 | `examples/run-inquiry-path-regression-checker.sh` | `2xy3nW4Zdw8Q1gV4P` | `{"url":"https://apify.com"}` |
+| `examples/run-ssl-cert-expiry-monitor.sh` | `br1hCJllBRJPWFM9c` | `{"domains":["example.com","expired.badssl.com"]}` |
 
 ```bash
 export APIFY_TOKEN=your-apify-token
@@ -195,8 +198,6 @@ curl -s -X POST "https://api.apify.com/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-da
 
 Checks that a site still has a working inquiry path after a deploy: starting from a page (usually the home page) it looks for an inquiry call-to-action, follows same-site contact / quote / demo links if the start page has no form, and reports whether an inquiry form with a submit handler (form action, JavaScript handler or form provider) is reachable. One row per start URL. Plain HTTP GET + HTML parsing: it never submits the form.
 
-> **Not public yet** (see the status note above). Planned price $0.002 per page checked.
-
 **Input**
 
 | Field | Type | Default | Description |
@@ -224,7 +225,38 @@ curl -s -X POST "https://api.apify.com/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-da
 [{"url": "https://example.com/", "finalUrl": "https://example.com/", "httpStatus": 200, "pass": true, "status": "pass", "checks": {"inquiryForm": {"required": true, "pass": true}, "cta": {"required": true, "pass": true}, "submitHandler": {"required": true, "pass": true}}, "failures": [], "error": null}]
 ```
 
-**Price:** PAY_PER_EVENT, planned $0.002 per page checked (not set on the Actor yet). **Console:** [console.apify.com/actors/2xy3nW4Zdw8Q1gV4P](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-path-regression-checker](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker)
+
+---
+
+## 6. SSL Certificate Expiry Monitor — `br1hCJllBRJPWFM9c`
+
+SSL expiry check for a list of domains: opens a TLS connection to each host, reads the certificate and reports when it expires, how many days are left, who issued it, whether the chain validates, and which TLS protocol was negotiated. Expired, self-signed or wrong-host certificates are still read (with a permissive retry) and reported with `chain_valid: false` and the reason in `chain_error`. One row per domain. Schedule it daily on Apify and alert on `days_remaining < 14`.
+
+**Input**
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `domains` | array of strings, **required** | — | Hosts to check, as `host` or `host:port`. |
+| `port` | integer | `443` | TLS port used when a domain has no `:port`. |
+| `timeoutMs` | integer | `15000` | Per-domain connect timeout. |
+
+**curl**
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/br1hCJllBRJPWFM9c/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"domains": ["example.com", "expired.badssl.com"]}'
+```
+
+**Output** — one row per domain: `domain`, `port`, `checked_at`, `expiry_date`, `days_remaining`, `issuer`, `issuer_cn`, `subject`, `chain_valid`, `chain_error`, `tls_protocol`, `error`. Schematic row (values illustrative):
+
+```json
+[{"domain": "expired.badssl.com", "port": 443, "checked_at": "2026-12-06T00:00:00.000Z", "expiry_date": "2015-04-12T23:59:59.000Z", "days_remaining": -4256, "issuer": "COMODO CA Limited", "chain_valid": false, "chain_error": "CERT_HAS_EXPIRED", "tls_protocol": "TLSv1.2", "subject": "*.badssl.com", "error": null}]
+```
+
+**Price:** PAY_PER_EVENT not set on the Actor yet (planned $0.001 per domain checked; until then no per-row charge). **Store:** [apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor)
 
 ---
 
@@ -246,12 +278,12 @@ curl -s "https://api.apify.com/v2/datasets/DATASET_ID/items?clean=true&format=js
 
 ## Pricing
 
-The four public Actors use Apify's **PAY_PER_EVENT** model at **$0.001 per result row** (per changed URL for the sitemap feeds, per page checked for the regression checks). You pay per row written to the dataset, not per run; a run with 0 rows costs $0.00. Apify platform usage is billed by Apify under your account's plan; the Store page of each Actor shows the current price. The fifth Actor (`2xy3nW4Zdw8Q1gV4P`) is planned at $0.002 per page checked once it is published.
+Five Actors use Apify's **PAY_PER_EVENT** model at **$0.001 per result row** (per changed URL for the sitemap feeds, per page checked for the regression checks). You pay per row written to the dataset, not per run; a run with 0 rows costs $0.00. Apify platform usage is billed by Apify under your account's plan; the Store page of each Actor shows the current price. The SSL Certificate Expiry Monitor (`br1hCJllBRJPWFM9c`) has no price set yet; it is planned at $0.001 per domain checked.
 
 ## Tests
 
 ```bash
-tests/test_example.sh   # offline: stubs curl, checks example.sh and all 5 examples/run-*.sh scripts
+tests/test_example.sh   # offline: stubs curl, checks example.sh and all 6 examples/run-*.sh scripts
 ```
 
 ## License
