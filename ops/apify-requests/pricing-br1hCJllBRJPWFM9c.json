@@ -1,0 +1,17 @@
+{
+  "actorId": "br1hCJllBRJPWFM9c",
+  "pricingInfos": [
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "Domain checked",
+            "eventDescription": "One checked domain with certificate expiry date, days remaining, issuer, chain validity and TLS protocol.",
+            "eventPriceUsd": 0.001
+          }
+        }
+      }
+    }
+  ]
+}
