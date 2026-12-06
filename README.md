@@ -6,12 +6,12 @@ This README lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Store links |
 |---|---|---|---|---|
-| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Sitemap monitor: diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://store.apify.com/actors/sitemap-change-feed-v2) · [console](https://console.apify.com/actors/PpOb56Wvwr1qcG9aT) |
-| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://store.apify.com/actors/sitemap-change-feed) · [console](https://console.apify.com/actors/1EkYue4MgZLVQRfMB) |
-| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | robots.txt audit: flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://store.apify.com/actors/deployment-seo-robots-noindex-regression-check) · [console](https://console.apify.com/actors/ih4GenaEXJH3BKdYc) |
-| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Deployment regression check: contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://store.apify.com/actors/inquiry-entry-regression-monitor) · [console](https://console.apify.com/actors/U5WjidGzovhKI2Osk) |
-| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.001 / page | [store](https://store.apify.com/actors/inquiry-path-regression-checker) · [console](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P) |
-| [SSL Certificate Expiry Monitor](#6-ssl-certificate-expiry-monitor--br1hcjllbrjpwfm9c) | `br1hCJllBRJPWFM9c` | SSL expiry check: per-domain TLS certificate expiry date, days remaining, issuer, chain validity and TLS protocol | no price set yet (planned $0.001 / domain) | [store](https://store.apify.com/actors/ssl-cert-expiry-monitor) · [console](https://console.apify.com/actors/br1hCJllBRJPWFM9c) |
+| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Sitemap monitor: diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://store.apify.com/actors/sitemap-change-feed-v2) · [console](https://console.apify.com/actors/PpOb56Wvwr1qcG9aT) · [console](https://console.apify.com/actors/PpOb56Wvwr1qcG9aT) |
+| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://store.apify.com/actors/sitemap-change-feed) · [console](https://console.apify.com/actors/1EkYue4MgZLVQRfMB) · [console](https://console.apify.com/actors/1EkYue4MgZLVQRfMB) |
+| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | robots.txt audit: flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://store.apify.com/actors/deployment-seo-robots-noindex-regression-check) · [console](https://console.apify.com/actors/ih4GenaEXJH3BKdYc) · [console](https://console.apify.com/actors/ih4GenaEXJH3BKdYc) |
+| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Deployment regression check: contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://store.apify.com/actors/inquiry-entry-regression-monitor) · [console](https://console.apify.com/actors/U5WjidGzovhKI2Osk) · [console](https://console.apify.com/actors/U5WjidGzovhKI2Osk) |
+| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.001 / page | [store](https://store.apify.com/actors/inquiry-path-regression-checker) · [console](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P) · [console](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P) |
+| [SSL Certificate Expiry Monitor](#6-ssl-certificate-expiry-monitor--br1hcjllbrjpwfm9c) | `br1hCJllBRJPWFM9c` | SSL expiry check: per-domain TLS certificate expiry date, days remaining, issuer, chain validity and TLS protocol | no price set yet (planned $0.001 / domain) | [store](https://store.apify.com/actors/ssl-cert-expiry-monitor) · [console](https://console.apify.com/actors/br1hCJllBRJPWFM9c) · [console](https://console.apify.com/actors/br1hCJllBRJPWFM9c) |
 
 > **Status (checked 2026-12-06 against the public Apify API `GET /v2/acts/<id>`):** all six Actors are public. Five carry the PAY_PER_EVENT price `apify-default-dataset-item` = $0.001. The SSL Certificate Expiry Monitor (`br1hCJllBRJPWFM9c`) is public with a SUCCEEDED build and test runs, but no pay-per-event price is set on it yet: until it is, a run has no per-row charge (only Apify platform usage). The planned price is $0.001 per domain row; this note is updated when it is set. You need your own Apify token; runs are billed to your Apify account.
 
@@ -95,7 +95,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-da
 [{"url": "https://example.com/page-a", "status": "UPDATED", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed-v2](https://store.apify.com/actors/sitemap-change-feed-v2)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed-v2](https://console.apify.com/actors/PpOb56Wvwr1qcG9aT)
 
 ## 2. Sitemap Change Feed — `1EkYue4MgZLVQRfMB`
 
@@ -121,7 +121,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-da
 
 **Output:** same fields as v2 (`url`, `status`, `previousLastmod`, `currentLastmod`, `changefreq`, `priority`).
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed](https://store.apify.com/actors/sitemap-change-feed)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed](https://console.apify.com/actors/1EkYue4MgZLVQRfMB)
 
 ## 3. Deployment SEO Robots Noindex Regression Check — `ih4GenaEXJH3BKdYc`
 
@@ -159,7 +159,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-da
 [{"url": "https://www.redhat.com/en", "status": "ok", "http_status": 200, "robots_disallowed": false, "noindex": false, "noindex_source": null, "robots_txt_http_status": 200, "evidence": "HTTP 200 from https://www.redhat.com/en; robots.txt HTTP 200: allowed; no noindex found"}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check](https://store.apify.com/actors/deployment-seo-robots-noindex-regression-check)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check](https://console.apify.com/actors/ih4GenaEXJH3BKdYc)
 
 ## 4. Inquiry Entry Regression Monitor — `U5WjidGzovhKI2Osk`
 
@@ -190,7 +190,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-da
 [{"url": "https://example.com/contact", "checked_at": "2026-12-06T00:00:00+00:00", "expected_cta": "Contact us", "expected_form_selector": "form", "ok": true, "http_status": 200, "content_type": "text/html", "cta_found": true, "cta_match_type": "text", "form_found": true, "form_count": 1, "errors": []}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor](https://store.apify.com/actors/inquiry-entry-regression-monitor)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor](https://console.apify.com/actors/U5WjidGzovhKI2Osk)
 
 ---
 
@@ -225,7 +225,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-da
 [{"url": "https://example.com/", "finalUrl": "https://example.com/", "httpStatus": 200, "pass": true, "status": "pass", "checks": {"inquiryForm": {"required": true, "pass": true}, "cta": {"required": true, "pass": true}, "submitHandler": {"required": true, "pass": true}}, "failures": [], "error": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-path-regression-checker](https://store.apify.com/actors/inquiry-path-regression-checker)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-path-regression-checker](https://console.apify.com/actors/2xy3nW4Zdw8Q1gV4P)
 
 ---
 
@@ -256,7 +256,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/br1hCJllBRJPWFM9c/run-sync-get-da
 [{"domain": "expired.badssl.com", "port": 443, "checked_at": "2026-12-06T00:00:00.000Z", "expiry_date": "2015-04-12T23:59:59.000Z", "days_remaining": -4256, "issuer": "COMODO CA Limited", "chain_valid": false, "chain_error": "CERT_HAS_EXPIRED", "tls_protocol": "TLSv1.2", "subject": "*.badssl.com", "error": null}]
 ```
 
-**Price:** PAY_PER_EVENT not set on the Actor yet (planned $0.001 per domain checked; until then no per-row charge). **Store:** [apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor](https://store.apify.com/actors/ssl-cert-expiry-monitor)
+**Price:** PAY_PER_EVENT not set on the Actor yet (planned $0.001 per domain checked; until then no per-row charge). **Store:** [apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor](https://console.apify.com/actors/br1hCJllBRJPWFM9c)
 
 ---
 
