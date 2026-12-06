@@ -9,7 +9,7 @@ This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 | [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Sitemap monitor: diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/actors/ppob56wvwr1qcg9at) · [console](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
 | [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://apify.com/actors/1ekyue4mgzlvqrfmb) · [console](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) |
 | [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | robots.txt audit: flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://apify.com/actors/ih4genaexjh3bkdyc) · [console](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) |
-| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Deployment regression check: contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/beaming_radiance_p9c/4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) · [console](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) |
+| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Deployment regression check: contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/actors/u5wjidgzovhki2osk) · [console](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) |
 | [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.001 / page | [store](https://apify.com/actors/2xy3nw4zdw8q1gv4p) · [console](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker) |
 | [SSL Certificate Expiry Monitor](#6-ssl-certificate-expiry-monitor--br1hcjllbrjpwfm9c) | `br1hCJllBRJPWFM9c` | SSL expiry check: per-domain TLS certificate expiry date, days remaining, issuer, chain validity and TLS protocol | no price set yet (planned $0.001 / domain) | [store](https://apify.com/actors/br1hcjllbrjpwfm9c) · [console](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor) |
 
@@ -19,7 +19,7 @@ This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 
 ```bash
 git clone <this repo> && cd entral-actors
-export APIFY_TOKEN=your-apify-token    # free token: https://console.apify.com/settings/integrations
+export APIFY_TOKEN=your-apify-token    # free token: https://apify.com
 ./example.sh                           # runs Sitemap Change Feed v2 and prints its JSON rows
 ```
 
@@ -47,7 +47,7 @@ Each script is self-contained (only `bash` and `curl`), so you can copy a single
 | `examples/run-sitemap-change-feed.sh` | `1EkYue4MgZLVQRfMB` | `{"targetUrl":"https://www.redhat.com/sitemap.xml","snapshotKey":"example"}` |
 | `examples/run-noindex-regression-check.sh` | `ih4GenaEXJH3BKdYc` | `{"criticalPages":["https://www.redhat.com/en","https://www.redhat.com/en/about"]}` |
 | `examples/run-inquiry-entry-regression.sh` | `U5WjidGzovhKI2Osk` | `{"urls":["https://httpbin.org/forms/post"],"cta":"Submit order"}` |
-| `examples/run-inquiry-path-regression-checker.sh` | `2xy3nW4Zdw8Q1gV4P` | `{"url":"https://apify.com"}` |
+| `examples/run-inquiry-path-regression-checker.sh` | `2xy3nW4Zdw8Q1gV4P` | `{"url":"https://example.com"}` |
 | `examples/run-ssl-cert-expiry-monitor.sh` | `br1hCJllBRJPWFM9c` | `{"domains":["example.com","expired.badssl.com"]}` |
 
 ```bash
@@ -216,7 +216,7 @@ Checks that a site still has a working inquiry path after a deploy: starting fro
 curl -s -X POST "https://api.apify.com/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://apify.com"}'
+  -d '{"url": "https://example.com"}'
 ```
 
 **Output** — one row per start URL: `url`, `finalUrl`, `httpStatus`, `pageTitle`, `pass`, `status` (`pass` / `fail` / `error`), `checks` (`inquiryForm`, `cta`, `submitHandler`, each with `required` and `pass`), `inquiryPath` (pages visited), `providers`, `failures` (list of reasons), `checkedAt`, `error`. Schematic row (values illustrative):
