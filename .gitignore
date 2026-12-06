@@ -1,0 +1,24 @@
+# Secrets: never commit an Apify token
+.env
+.env.*
+*.token
+apify_token*
+
+# Local Apify CLI / actor run storage
+storage/
+apify_storage/
+.actor/INPUT.json
+
+# Output saved from example runs
+rows.json
+*.out.json
+*.log
+
+# Tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.idea/
+.vscode/
