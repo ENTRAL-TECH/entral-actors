@@ -14,8 +14,16 @@ cat > "$TMP/bin/curl" <<'STUB'
 #!/usr/bin/env bash
 # Log the call, answer like api.apify.com would.
 echo "$*" >> "$STUB_LOG"
-url=""; for a in "$@"; do case "$a" in http*) url="$a";; esac; done
+url=""; out=""; prev=""
+for a in "$@"; do case "$a" in http*) url="$a";; esac; [ "$prev" = "-o" ] && out="$a"; prev="$a"; done
 case "$url" in
+  */acts/*/run-sync-get-dataset-items*)
+    if [ "${STUB_SYNC_STATUS:-201}" = 201 ]; then
+      echo '[{"url":"https://example.com/","ok":true}]' > "$out"
+    else
+      echo '{"error":{"type":"user-or-token-not-found"}}' > "$out"
+    fi
+    printf '%s' "${STUB_SYNC_STATUS:-201}" ;;
   */acts/*/runs)
     echo '{"data":{"id":"RUN123","status":"READY","defaultDatasetId":"DS456"}}' ;;
   */actor-runs/RUN123)
@@ -56,11 +64,24 @@ for spec in "sitemap:1EkYue4MgZLVQRfMB:targetUrl" "noindex:ih4GenaEXJH3BKdYc:cri
   case "$out" in *"acts/$id/runs"*"\"$field\""*) pass "dry-run $alias -> $id ($field)";; *) fail "dry-run $alias";; esac
 done
 
-# 3b. examples/ wrapper passes its arguments as v2 input
-out="$(APIFY_TOKEN=t "$ROOT/examples/run_sitemap_change_feed.sh" https://example.com/sitemap.xml mykey 2>/dev/null)"
-case "$out" in *'"url"'*) pass "examples wrapper prints rows";; *) fail "examples wrapper prints rows";; esac
-grep -q '"targetUrl": "https://example.com/sitemap.xml", "snapshotKey": "mykey"' "$TMP/calls.log" \
-  && pass "examples wrapper input" || fail "examples wrapper input"
+# 3b. examples/run-*.sh: one self-contained script per actor (bash + curl only)
+for spec in "run-sitemap-change-feed-v2.sh PpOb56Wvwr1qcG9aT targetUrl" \
+            "run-sitemap-change-feed.sh 1EkYue4MgZLVQRfMB targetUrl" \
+            "run-noindex-regression-check.sh ih4GenaEXJH3BKdYc criticalPages" \
+            "run-inquiry-entry-regression.sh U5WjidGzovhKI2Osk urls"; do
+  set -- $spec; f="$ROOT/examples/$1"
+  [ -x "$f" ] && pass "$1 executable" || fail "$1 executable"
+  "$f" --dry-run | tail -n 1 | python3 -c "import json,sys; assert '$3' in json.load(sys.stdin)" \
+    && pass "$1 default input is JSON with $3" || fail "$1 default input"
+  : > "$TMP/calls.log"
+  out="$(APIFY_TOKEN=t "$f" '{"x":1}' 2>/dev/null)"
+  case "$out" in *'"url"'*) pass "$1 prints rows";; *) fail "$1 prints rows";; esac
+  grep -q "acts/$2/run-sync-get-dataset-items.*Bearer t.*{\"x\":1}" "$TMP/calls.log" \
+    && pass "$1 calls $2 with token and input" || fail "$1 request"
+  STUB_SYNC_STATUS=401 APIFY_TOKEN=bad "$f" >/dev/null 2>&1 && fail "$1 API error exits 1" || pass "$1 API error exits 1"
+  APIFY_TOKEN= "$f" >/dev/null 2>&1 && fail "$1 missing token rejected" || pass "$1 missing token rejected"
+done
+[ "$(ls "$ROOT"/examples/run-*.sh | wc -l)" = 4 ] && pass "exactly 4 example scripts" || fail "exactly 4 example scripts"
 
 # 4. Failed run -> exit 1, rows still printed
 rm -f "$TMP/state"
