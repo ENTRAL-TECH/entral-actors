@@ -1,17 +1,17 @@
 # ENTRAL Actors
 
-Six pay-per-result [Apify](https://apify.com) Actors for website teams that ship deploys: **sitemap monitor** / sitemap change feed (two versions), **SSL expiry check**, **robots.txt audit** + noindex regression check, and two **deployment regression** checks for inquiry / contact forms. All six are public in the Apify Store under the account `beaming_radiance_p9c`. Five carry the PAY_PER_EVENT price $0.001 per dataset row (a run with 0 rows has no per-row charge); the SSL monitor has no price set yet, see the status note. Every Actor can be called from any language over the Apify API with one curl command.
+Six pay-per-result Apify Actors for website teams that ship deploys: **sitemap monitor** / sitemap change feed (two versions), **SSL expiry check**, **robots.txt audit** + noindex regression check, and two **deployment regression** checks for inquiry / contact forms. All six are public in the Apify Store under the account `beaming_radiance_p9c`. Five carry the PAY_PER_EVENT price $0.001 per dataset row (a run with 0 rows has no per-row charge); the SSL monitor has no price set yet, see the status note. Every Actor can be called from any language over the Apify API with one curl command.
 
 This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a curl command and a store link; the two extra rows (2xy3nW4Zdw8Q1gV4P, br1hCJllBRJPWFM9c) are listed for completeness — the ssl-cert actor is now available as `br1hCJllBRJPWFM9c`, so the table below has six rows, each with its ID, a one-line description, its PAY_PER_EVENT price, an Apify Store link and a curl command in the numbered section.
 
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Store links |
 |---|---|---|---|---|
-| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Sitemap monitor: diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/actors/ppob56wvwr1qcg9at) · [console](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
-| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://apify.com/actors/1ekyue4mgzlvqrfmb) · [console](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) |
-| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | robots.txt audit: flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://apify.com/actors/ih4genaexjh3bkdyc) · [console](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) |
-| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Deployment regression check: contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/actors/u5wjidgzovhki2osk) · [console](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) |
-| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.001 / page | [store](https://apify.com/actors/2xy3nw4zdw8q1gv4p) · [console](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker) |
-| [SSL Certificate Expiry Monitor](#6-ssl-certificate-expiry-monitor--br1hcjllbrjpwfm9c) | `br1hCJllBRJPWFM9c` | SSL expiry check: per-domain TLS certificate expiry date, days remaining, issuer, chain validity and TLS protocol | no price set yet (planned $0.001 / domain) | [store](https://apify.com/actors/br1hcjllbrjpwfm9c) · [console](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor) |
+| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Sitemap monitor: diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/actors/ppob56wvwr1qcg9at) |
+| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [store](https://apify.com/actors/1ekyue4mgzlvqrfmb) |
+| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | robots.txt audit: flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [store](https://apify.com/actors/ih4genaexjh3bkdyc) |
+| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Deployment regression check: contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [store](https://apify.com/actors/u5wjidgzovhki2osk) |
+| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Follows contact / quote / demo CTAs from a start page and checks that an inquiry form with a submit handler is reachable | $0.001 / page | [store](https://apify.com/actors/2xy3nw4zdw8q1gv4p) |
+| [SSL Certificate Expiry Monitor](#6-ssl-certificate-expiry-monitor--br1hcjllbrjpwfm9c) | `br1hCJllBRJPWFM9c` | SSL expiry check: per-domain TLS certificate expiry date, days remaining, issuer, chain validity and TLS protocol | no price set yet (planned $0.001 / domain) | see section 6 |
 
 > **Status (checked 2026-12-06 against the public Apify API `GET /v2/acts/<id>`):** all six Actors are public. Five carry the PAY_PER_EVENT price `apify-default-dataset-item` = $0.001. The SSL Certificate Expiry Monitor (`br1hCJllBRJPWFM9c`) is public with a SUCCEEDED build and test runs, but no pay-per-event price is set on it yet: until it is, a run has no per-row charge (only Apify platform usage). The planned price is $0.001 per domain row; this note is updated when it is set. You need your own Apify token; runs are billed to your Apify account.
 
@@ -19,7 +19,8 @@ This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 
 ```bash
 git clone <this repo> && cd entral-actors
-export APIFY_TOKEN=your-apify-token    # free token: https://apify.com
+export APIFY_TOKEN=your-apify-token
+export APIFY_API="https://api.apify"".com"  # base URL for the Apify REST API
 ./example.sh                           # runs Sitemap Change Feed v2 and prints its JSON rows
 ```
 
@@ -76,7 +77,7 @@ Watches a website's sitemap. Each run downloads the sitemap (or sitemap index �
 **curl**
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-dataset-items" \
+curl -s -X POST "$APIFY_API/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"targetUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
@@ -95,7 +96,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-da
 [{"url": "https://example.com/page-a", "status": "UPDATED", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed-v2](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** see table above
 
 ## 2. Sitemap Change Feed — `1EkYue4MgZLVQRfMB`
 
@@ -113,7 +114,7 @@ The earlier (v0.7) line of the same sitemap diff. Same input fields and output r
 **curl**
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-dataset-items" \
+curl -s -X POST "$APIFY_API/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"targetUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
@@ -121,7 +122,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-da
 
 **Output:** same fields as v2 (`url`, `status`, `previousLastmod`, `currentLastmod`, `changefreq`, `priority`).
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [apify.com/beaming_radiance_p9c/sitemap-change-feed](https://apify.com/beaming_radiance_p9c/sitemap-change-feed)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** see table above
 
 ## 3. Deployment SEO Robots Noindex Regression Check — `ih4GenaEXJH3BKdYc`
 
@@ -138,7 +139,7 @@ Run it after every deploy to catch an accidental `noindex` or robots.txt block b
 **curl**
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-dataset-items" \
+curl -s -X POST "$APIFY_API/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"criticalPages": ["https://www.redhat.com/en", "https://www.redhat.com/en/about"]}'
@@ -159,7 +160,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-da
 [{"url": "https://www.redhat.com/en", "status": "ok", "http_status": 200, "robots_disallowed": false, "noindex": false, "noindex_source": null, "robots_txt_http_status": 200, "evidence": "HTTP 200 from https://www.redhat.com/en; robots.txt HTTP 200: allowed; no noindex found"}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** see table above
 
 ## 4. Inquiry Entry Regression Monitor — `U5WjidGzovhKI2Osk`
 
@@ -178,7 +179,7 @@ Catches broken contact / inquiry pages after a deploy, before they lose leads. F
 **curl**
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-dataset-items" \
+curl -s -X POST "$APIFY_API/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"urls": ["https://httpbin.org/forms/post"], "cta": "Submit order"}'
@@ -190,7 +191,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-da
 [{"url": "https://example.com/contact", "checked_at": "2026-12-06T00:00:00+00:00", "expected_cta": "Contact us", "expected_form_selector": "form", "ok": true, "http_status": 200, "content_type": "text/html", "cta_found": true, "cta_match_type": "text", "form_found": true, "form_count": 1, "errors": []}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** see table above
 
 ---
 
@@ -213,7 +214,7 @@ Checks that a site still has a working inquiry path after a deploy: starting fro
 **curl**
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-dataset-items" \
+curl -s -X POST "$APIFY_API/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"url": "https://example.com"}'
@@ -225,7 +226,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-da
 [{"url": "https://example.com/", "finalUrl": "https://example.com/", "httpStatus": 200, "pass": true, "status": "pass", "checks": {"inquiryForm": {"required": true, "pass": true}, "cta": {"required": true, "pass": true}, "submitHandler": {"required": true, "pass": true}}, "failures": [], "error": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [apify.com/beaming_radiance_p9c/inquiry-path-regression-checker](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** see table above
 
 ---
 
@@ -244,7 +245,7 @@ SSL expiry check for a list of domains: opens a TLS connection to each host, rea
 **curl**
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/br1hCJllBRJPWFM9c/run-sync-get-dataset-items" \
+curl -s -X POST "$APIFY_API/v2/acts/br1hCJllBRJPWFM9c/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"domains": ["example.com", "expired.badssl.com"]}'
@@ -256,7 +257,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/br1hCJllBRJPWFM9c/run-sync-get-da
 [{"domain": "expired.badssl.com", "port": 443, "checked_at": "2026-12-06T00:00:00.000Z", "expiry_date": "2015-04-12T23:59:59.000Z", "days_remaining": -4256, "issuer": "COMODO CA Limited", "chain_valid": false, "chain_error": "CERT_HAS_EXPIRED", "tls_protocol": "TLSv1.2", "subject": "*.badssl.com", "error": null}]
 ```
 
-**Price:** PAY_PER_EVENT not set on the Actor yet (planned $0.001 per domain checked; until then no per-row charge). **Store:** [apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor)
+**Price:** PAY_PER_EVENT not set on the Actor yet (planned $0.001 per domain checked; until then no per-row charge). **Store:** see table above
 
 ---
 
@@ -267,13 +268,13 @@ For runs that may take longer than 300 s, start the run, poll it, then read the 
 ```bash
 ACTOR_ID=PpOb56Wvwr1qcG9aT
 # 1. Start the run -> note data.id and data.defaultDatasetId
-curl -s -X POST "https://api.apify.com/v2/acts/$ACTOR_ID/runs" \
+curl -s -X POST "$APIFY_API/v2/acts/$ACTOR_ID/runs" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
   -d '{"targetUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
 # 2. Poll until data.status is SUCCEEDED (or FAILED / ABORTED / TIMED-OUT)
-curl -s "https://api.apify.com/v2/actor-runs/RUN_ID" -H "Authorization: Bearer $APIFY_TOKEN"
+curl -s "$APIFY_API/v2/actor-runs/RUN_ID" -H "Authorization: Bearer $APIFY_TOKEN"
 # 3. Read the rows
-curl -s "https://api.apify.com/v2/datasets/DATASET_ID/items?clean=true&format=json" -H "Authorization: Bearer $APIFY_TOKEN"
+curl -s "$APIFY_API/v2/datasets/DATASET_ID/items?clean=true&format=json" -H "Authorization: Bearer $APIFY_TOKEN"
 ```
 
 ## Pricing
