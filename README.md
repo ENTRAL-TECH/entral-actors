@@ -2,8 +2,7 @@
 
 Four pay-per-result [Apify](https://apify.com) Actors for website teams that ship deploys: two sitemap change feeds and two post-deploy regression checks. All four are public in the Apify Store under the account `beaming_radiance_p9c`, are priced PAY_PER_EVENT at $0.001 per dataset row (a run with 0 rows has no per-row charge), and can be called from any language over the Apify API.
 
-This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) with curl commands, input schemas, pay-per-result prices and Apify Store links. Store pages live at `https://apify.com/beaming_radiance_p9c/<actor-name>`; links of the form `store.apify.com/actors/<actor-name>` do not resolve (no DNS record for `store.apify.com`), so they are not used here.
-
+This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a curl command, a pay-per-result price and a store link.
 | Actor | Actor ID | What it does | Price | Store links |
 |---|---|---|---|---|
 | [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
@@ -73,7 +72,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-da
 [{"url": "https://example.com/page-a", "status": "UPDATED", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://store.apify.com/actors/PpOb56Wvwr1qcG9aT)
 
 ## 2. Sitemap Change Feed — `1EkYue4MgZLVQRfMB`
 
@@ -99,7 +98,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-da
 
 **Output:** same fields as v2 (`url`, `status`, `previousLastmod`, `currentLastmod`, `changefreq`, `priority`).
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed)
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** [store](https://store.apify.com/actors/1EkYue4MgZLVQRfMB)
 
 ## 3. Deployment SEO Robots Noindex Regression Check — `ih4GenaEXJH3BKdYc`
 
@@ -137,7 +136,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-da
 [{"url": "https://www.redhat.com/en", "status": "ok", "http_status": 200, "robots_disallowed": false, "noindex": false, "noindex_source": null, "robots_txt_http_status": 200, "evidence": "HTTP 200 from https://www.redhat.com/en; robots.txt HTTP 200: allowed; no noindex found"}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [store](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [store](https://store.apify.com/actors/ih4GenaEXJH3BKdYc)
 
 ## 4. Inquiry Entry Regression Monitor — `U5WjidGzovhKI2Osk`
 
@@ -168,7 +167,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-da
 [{"url": "https://example.com/contact", "checked_at": "2026-12-06T00:00:00+00:00", "expected_cta": "Contact us", "expected_form_selector": "form", "ok": true, "http_status": 200, "content_type": "text/html", "cta_found": true, "cta_match_type": "text", "form_found": true, "form_count": 1, "errors": []}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [store](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor)
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** [store](https://store.apify.com/actors/U5WjidGzovhKI2Osk)
 
 ---
 
