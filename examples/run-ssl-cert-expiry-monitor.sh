@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# one runnable .sh per actor
 # SSL Certificate Expiry Monitor (br1hCJllBRJPWFM9c) — runnable example, needs only bash and curl.
 # Store: https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor
 # Price: free to start: no PAY_PER_EVENT price is set on this Actor yet (planned $0.001 per domain row); Apify platform usage is billed to the account that owns APIFY_TOKEN.
