@@ -46,6 +46,6 @@
       "curl -sfL https://api.github.com/repos/entral-tech/entral-actors/commits/main | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"sha\"])' -> 7ebc9c47aa440f136966ffd963a55a0d385efce2"
     ]
   },
-  "commit": "7ebc9c47aa440f136966ffd963a55a0d385efce2",
-  "verified_at": "2026-12-07T18:52Z"
+  "commit": "1699c84a9411edf4eb4ebbaf67732bd6c1e73f08",
+  "verified_at": "2026-12-07T18:53Z"
 }
