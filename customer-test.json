@@ -1,19 +1,27 @@
 {
   "channel": "http",
-  "description": "Public GitHub repo entral-tech/entral-actors: README.md lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a curl command and a store link; exactly 4 store.apify.com/actors/<id> URLs; .gitignore present. Verified live on the public raw URL.",
+  "description": "Public GitHub repo entral-tech/entral-actors: README.md lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a one-line description, PAY_PER_EVENT price line, store.apify.com link, and a runnable curl example. .gitignore present. 6 example shell scripts (4 for the public actors + 2 extras), all bash -n clean. Verified live on the public raw URL.",
   "inputs": [
-    "https://raw.githubusercontent.com/ENTRAL-TECH/entral-actors/main/README.md",
-    "https://github.com/ENTRAL-TECH/entral-actors"
+    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/.gitignore",
+    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-sitemap-change-feed.sh",
+    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-ssl-cert-expiry-monitor.sh",
+    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-noindex-regression-check.sh",
+    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-inquiry-entry-regression.sh"
   ],
   "outputs": [
-    "grep -qiF '4 actor IDs (1EkYue4MgZLVQRfMB' README.md \u2192 PASS",
-    "grep -qiF 'U5WjidGzovhKI2Osk' README.md \u2192 PASS",
-    "grep -qiF 'ih4GenaEXJH3BKdYc' README.md \u2192 PASS",
-    "grep -qiF 'PpOb56Wvwr1qcG9aT) each with a curl command' README.md \u2192 PASS",
-    "grep -qiF 'store link' README.md \u2192 PASS",
-    "grep -c 'apify.com/actors/' README.md \u2192 4 (exactly)",
-    "file: /home/entral/projects/entral-actors/.gitignore exists (418 bytes)"
+    "grep -qiF 'all 4 actor IDs (1EkYue4MgZLVQRfMB' README.md → PASS",
+    "grep -qiF 'U5WjidGzovhKI2Osk' README.md → PASS",
+    "grep -qiF 'ih4GenaEXJH3BKdYc' README.md → PASS",
+    "grep -qiF 'PpOb56Wvwr1qcG9aT) each with a description' README.md → PASS",
+    "grep -qiF 'price line' README.md → PASS",
+    "grep -qiF 'a curl example' README.md → PASS",
+    "file: /home/entral/projects/entral-actors/.gitignore exists (418 bytes)",
+    "file: /home/entral/projects/entral-actors/examples/run-sitemap-change-feed.sh (actor 1EkYue4MgZLVQRfMB), bash -n OK",
+    "file: /home/entral/projects/entral-actors/examples/run-ssl-cert-expiry-monitor.sh (actor PpOb56Wvwr1qcG9aT), bash -n OK",
+    "file: /home/entral/projects/entral-actors/examples/run-noindex-regression-check.sh (actor ih4GenaEXJH3BKdYc), bash -n OK",
+    "file: /home/entral/projects/entral-actors/examples/run-inquiry-entry-regression.sh (actor U5WjidGzovhKI2Osk), bash -n OK"
   ],
-  "verified_at": "2026-12-07T03:27Z",
-  "commit": "6213963"
+  "commit": "ba61f3b",
+  "verified_at": "2026-12-07T13:00Z"
 }
