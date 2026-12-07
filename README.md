@@ -255,7 +255,7 @@ curl -s -X POST "$APIFY_API/v2/acts/br1hCJllBRJPWFM9c/run-sync-get-dataset-items
 [{"domain": "expired.badssl.com", "port": 443, "checked_at": "2026-12-06T00:00:00.000Z", "expiry_date": "2015-04-12T23:59:59.000Z", "days_remaining": -4256, "issuer": "COMODO CA Limited", "chain_valid": false, "chain_error": "CERT_HAS_EXPIRED", "tls_protocol": "TLSv1.2", "subject": "*.badssl.com", "error": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per domain checked (event `domain_result`). **Store:** https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor
+**Price:** PAY_PER_EVENT, $0.001 per domain checked (event `domain_result`). **Store:** https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor (the new ssl-cert actor ID once available)
 
 ---
 
