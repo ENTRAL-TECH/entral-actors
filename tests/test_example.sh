@@ -69,7 +69,8 @@ for spec in "run-sitemap-change-feed-v2.sh PpOb56Wvwr1qcG9aT targetUrl" \
             "run-sitemap-change-feed.sh 1EkYue4MgZLVQRfMB targetUrl" \
             "run-noindex-regression-check.sh ih4GenaEXJH3BKdYc criticalPages" \
             "run-inquiry-entry-regression.sh U5WjidGzovhKI2Osk urls" \
-            "run-inquiry-path-regression-checker.sh 2xy3nW4Zdw8Q1gV4P url" \
+            "run-inquiry-path-regression-checker.sh 2xy3nW4Zdw8Q1gV4P urls" \
+            "run-http-security-header-audit.sh a7PCC0NOvD1cKwwuY urls" \
             "run-ssl-cert-expiry-monitor.sh br1hCJllBRJPWFM9c domains"; do
   set -- $spec; f="$ROOT/examples/$1"
   [ -x "$f" ] && pass "$1 executable" || fail "$1 executable"
@@ -83,7 +84,7 @@ for spec in "run-sitemap-change-feed-v2.sh PpOb56Wvwr1qcG9aT targetUrl" \
   STUB_SYNC_STATUS=401 APIFY_TOKEN=bad "$f" >/dev/null 2>&1 && fail "$1 API error exits 1" || pass "$1 API error exits 1"
   APIFY_TOKEN= "$f" >/dev/null 2>&1 && fail "$1 missing token rejected" || pass "$1 missing token rejected"
 done
-[ "$(ls "$ROOT"/examples/run-*.sh | wc -l)" = 6 ] && pass "exactly 6 example scripts" || fail "exactly 6 example scripts"
+[ "$(ls "$ROOT"/examples/run-*.sh | wc -l)" = 7 ] && pass "exactly 7 example scripts" || fail "exactly 7 example scripts"
 
 # 4. Failed run -> exit 1, rows still printed
 rm -f "$TMP/state"
