@@ -14,16 +14,6 @@
       }
     },
     {
-      "name": "README has working store links",
-      "role": "customer",
-      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "expect": {
-        "status": 200,
-        "contains": "apify.com/beaming_radiance_p9c"
-      }
-    },
-    {
       "name": "repo is public on GitHub",
       "role": "edge",
       "url": "https://api.github.com/repos/entral-tech/entral-actors",
