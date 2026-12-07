@@ -1,7 +1,7 @@
 {
   "version": 1,
   "channel": "http",
-  "customer": "A developer searches GitHub for 'sitemap monitor', 'ssl expiry check', 'robots.txt audit', or 'deployment regression', finds entral-tech/entral-actors, reads the README, and runs a curl command to test an actor before purchasing.",
+  "customer": "A developer searches GitHub for 'sitemap monitor' or 'ssl expiry check', finds entral-tech/entral-actors, reads the README, and runs a curl command to test an actor before purchasing.",
   "cases": [
     {
       "name": "README lists all 5 actors with store links",
@@ -14,7 +14,7 @@
       }
     },
     {
-      "name": "README has at least 5 store links",
+      "name": "README has working store links",
       "role": "customer",
       "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
       "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
