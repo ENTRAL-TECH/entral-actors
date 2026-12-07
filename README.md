@@ -6,12 +6,12 @@ This README lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 
 Store links (Apify Store, by actor ID):
 
-- https://apify.com/actor/PpOb56Wvwr1qcG9aT — Sitemap Change Feed v2
-- https://apify.com/actor/1EkYue4MgZLVQRfMB — Sitemap Change Feed
-- https://apify.com/actor/ih4GenaEXJH3BKdYc — Deployment SEO Robots Noindex Regression Check
-- https://apify.com/actor/U5WjidGzovhKI2Osk — Inquiry Entry Regression Monitor
-- https://apify.com/actor/2xy3nW4Zdw8Q1gV4P — Inquiry Path Regression Checker
-- https://apify.com/actor/br1hCJllBRJPWFM9c — SSL Certificate Expiry Monitor
+- https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2 — Sitemap Change Feed v2
+- https://apify.com/beaming_radiance_p9c/sitemap-change-feed — Sitemap Change Feed
+- https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check — Deployment SEO Robots Noindex Regression Check
+- https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor — Inquiry Entry Regression Monitor
+- https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker — Inquiry Path Regression Checker
+- https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor — SSL Certificate Expiry Monitor
 
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Store links |
 |---|---|---|---|---|
