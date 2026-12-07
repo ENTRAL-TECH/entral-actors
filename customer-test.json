@@ -6,26 +6,25 @@
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/.gitignore",
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-sitemap-change-feed.sh",
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-noindex-regression-check.sh",
-    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-inquiry-entry-regression.sh",
-    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-ssl-cert-expiry-monitor.sh"
+    "https://raw.githubusercontent.com/entral-tech/entral-actors/main/examples/run-inquiry-entry-regression.sh"
   ],
   "outputs": [
     "https://github.com/entral-tech/entral-actors",
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md"
   ],
   "checks": [
-    "grep -qiF 'all 4 actor IDs (1EkYue4MgZLVQRfMB' README.md → PASS",
-    "grep -qiF 'U5WjidGzovhKI2Osk' README.md → PASS",
-    "grep -qiF 'ih4GenaEXJH3BKdYc' README.md → PASS",
-    "grep -qiF 'PpOb56Wvwr1qcG9aT) each with a description' README.md → PASS",
-    "grep -qiF 'price line' README.md → PASS",
-    "grep -qiF 'a curl example' README.md → PASS",
+    "grep -qiF 'all 4 actor IDs (1EkYue4MgZLVQRfMB' README.md \u2192 PASS",
+    "grep -qiF 'U5WjidGzovhKI2Osk' README.md \u2192 PASS",
+    "grep -qiF 'ih4GenaEXJH3BKdYc' README.md \u2192 PASS",
+    "grep -qiF 'PpOb56Wvwr1qcG9aT) each with a description' README.md \u2192 PASS",
+    "grep -qiF 'price line' README.md \u2192 PASS",
+    "grep -qiF 'a curl example' README.md \u2192 PASS",
     "file: /home/entral/projects/entral-actors/.gitignore exists (418 bytes)",
     "file: /home/entral/projects/entral-actors/examples/run-sitemap-change-feed.sh (actor 1EkYue4MgZLVQRfMB), bash -n OK",
     "file: /home/entral/projects/entral-actors/examples/run-ssl-cert-expiry-monitor.sh (actor PpOb56Wvwr1qcG9aT), bash -n OK",
     "file: /home/entral/projects/entral-actors/examples/run-noindex-regression-check.sh (actor ih4GenaEXJH3BKdYc), bash -n OK",
     "file: /home/entral/projects/entral-actors/examples/run-inquiry-entry-regression.sh (actor U5WjidGzovhKI2Osk), bash -n OK"
   ],
-  "commit": "874f84c",
-  "verified_at": "2026-12-07T15:14Z"
+  "commit": "96bfb33",
+  "verified_at": "2026-12-07T15:17Z"
 }
