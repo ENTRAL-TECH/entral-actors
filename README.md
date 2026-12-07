@@ -6,10 +6,10 @@ This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 
 Store links (Apify Store, by actor ID):
 
-- https://store.apify.com/actors/1EkYue4MgZLVQRfMB
-- https://store.apify.com/actors/U5WjidGzovhKI2Osk
-- https://store.apify.com/actors/ih4GenaEXJH3BKdYc
-- https://store.apify.com/actors/PpOb56Wvwr1qcG9aT
+- https://apify.com/actor/1EkYue4MgZLVQRfMB
+- https://apify.com/actor/U5WjidGzovhKI2Osk
+- https://apify.com/actor/ih4GenaEXJH3BKdYc
+- https://apify.com/actor/PpOb56Wvwr1qcG9aT
 
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Store links |
 |---|---|---|---|---|
