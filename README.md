@@ -6,11 +6,11 @@ Actor IDs: `PpOb56Wvwr1qcG9aT`, `1EkYue4MgZLVQRfMB`, `ih4GenaEXJH3BKdYc`, `U5Wji
 
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Apify Store |
 |---|---|---|---|---|
-| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [sitemap-change-feed-v2](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
-| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [sitemap-change-feed](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) |
-| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | Flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [deployment-seo-robots-noindex-regression-check](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) |
-| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [inquiry-entry-regression-monitor](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) |
-| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Checks each page for a working inquiry path: form, CTA button, submit handler | $0.001 / page | [inquiry-path-regression-checker](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker) |
+| [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [sitemap-change-feed-v2](https://apify.com/actor/PpOb56Wvwr1qcG9aT) |
+| [Sitemap Change Feed](#2-sitemap-change-feed--1ekyue4mgzlvqrfmb) | `1EkYue4MgZLVQRfMB` | Same diff and input, earlier v0.7 line | $0.001 / row | [sitemap-change-feed](https://apify.com/actor/1EkYue4MgZLVQRfMB) |
+| [Deployment SEO Robots Noindex Regression Check](#3-deployment-seo-robots-noindex-regression-check--ih4genaexjh3bkdyc) | `ih4GenaEXJH3BKdYc` | Flags critical pages blocked by `noindex` (meta or `X-Robots-Tag`), robots.txt `Disallow`, or a bad HTTP status | $0.001 / page | [deployment-seo-robots-noindex-regression-check](https://apify.com/actor/ih4GenaEXJH3BKdYc) |
+| [Inquiry Entry Regression Monitor](#4-inquiry-entry-regression-monitor--u5wjidgzovhki2osk) | `U5WjidGzovhKI2Osk` | Contact / inquiry pages still show the expected call-to-action text and a form | $0.001 / page | [inquiry-entry-regression-monitor](https://apify.com/actor/U5WjidGzovhKI2Osk) |
+| [Inquiry Path Regression Checker](#5-inquiry-path-regression-checker--2xy3nw4zdw8q1gv4p) | `2xy3nW4Zdw8Q1gV4P` | Checks each page for a working inquiry path: form, CTA button, submit handler | $0.001 / page | [inquiry-path-regression-checker](https://apify.com/actor/2xy3nW4Zdw8Q1gV4P) |
 | [SSL Certificate Expiry Monitor](#6-ssl-certificate-expiry-monitor--br1hcjllbrjpwfm9c) | `br1hCJllBRJPWFM9c` | Per-domain TLS certificate expiry date, days remaining, issuer, chain validity and TLS protocol | $0.001 / domain | [ssl-cert-expiry-monitor](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor) |
 | [HTTP Security Header Audit](#7-http-security-header-audit--a7pcc0novd1ckwwuy) | `a7PCC0NOvD1cKwwuY` | Grades HSTS, CSP, X-Frame-Options and other security headers per URL, with a fix for each | $0.001 / URL | [http-security-header-audit](https://apify.com/beaming_radiance_p9c/http-security-header-audit) |
 
@@ -101,7 +101,7 @@ curl -s -X POST "$APIFY_API/v2/acts/PpOb56Wvwr1qcG9aT/run-sync-get-dataset-items
 [{"url": "https://example.com/page-a", "status": "UPDATED", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** https://apify.com/actor/PpOb56Wvwr1qcG9aT
 
 ## 2. Sitemap Change Feed — `1EkYue4MgZLVQRfMB`
 
@@ -127,7 +127,7 @@ curl -s -X POST "$APIFY_API/v2/acts/1EkYue4MgZLVQRfMB/run-sync-get-dataset-items
 
 **Output:** same fields as v2 (`url`, `status`, `previousLastmod`, `currentLastmod`, `changefreq`, `priority`).
 
-**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** https://apify.com/beaming_radiance_p9c/sitemap-change-feed
+**Price:** PAY_PER_EVENT, $0.001 per changed-URL row. **Store:** https://apify.com/actor/1EkYue4MgZLVQRfMB
 
 ## 3. Deployment SEO Robots Noindex Regression Check — `ih4GenaEXJH3BKdYc`
 
@@ -165,7 +165,7 @@ curl -s -X POST "$APIFY_API/v2/acts/ih4GenaEXJH3BKdYc/run-sync-get-dataset-items
 [{"url": "https://www.redhat.com/en", "status": "ok", "http_status": 200, "robots_disallowed": false, "noindex": false, "noindex_source": null, "robots_txt_http_status": 200, "evidence": "HTTP 200 from https://www.redhat.com/en; robots.txt HTTP 200: allowed; no noindex found"}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** https://apify.com/actor/ih4GenaEXJH3BKdYc
 
 ## 4. Inquiry Entry Regression Monitor — `U5WjidGzovhKI2Osk`
 
@@ -196,7 +196,7 @@ curl -s -X POST "$APIFY_API/v2/acts/U5WjidGzovhKI2Osk/run-sync-get-dataset-items
 [{"url": "https://example.com/contact", "checked_at": "2026-12-06T00:00:00+00:00", "expected_cta": "Contact us", "expected_form_selector": "form", "ok": true, "http_status": 200, "content_type": "text/html", "cta_found": true, "cta_match_type": "text", "form_found": true, "form_count": 1, "errors": []}]
 ```
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** https://apify.com/actor/U5WjidGzovhKI2Osk
 
 ---
 
@@ -224,7 +224,7 @@ curl -s -X POST "$APIFY_API/v2/acts/2xy3nW4Zdw8Q1gV4P/run-sync-get-dataset-items
 
 **Output** — one row per URL with `pass` and `checks` (`inquiry_form`, `cta_button`, `submit_handler`).
 
-**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker
+**Price:** PAY_PER_EVENT, $0.001 per page checked. **Store:** https://apify.com/actor/2xy3nW4Zdw8Q1gV4P
 
 ---
 
