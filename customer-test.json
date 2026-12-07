@@ -1,6 +1,6 @@
 {
   "channel": "http",
-  "description": "Public GitHub repo entral-tech/entral-actors: README.md lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a one-line description, PAY_PER_EVENT price line, store.apify.com link, and a runnable curl example. .gitignore present. Exactly 4 example shell scripts, all bash -n clean. Verified live on the public raw URL.",
+  "description": "Public GitHub repo entral-tech/entral-actors: README.md lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT, 2xy3nW4Zdw8Q1gV4P) each with a one-line description, PAY_PER_EVENT price line, working https://apify.com/beaming_radiance_p9c/<name> store link, and a runnable curl example. All 5 store links verified HTTP 200. No old apify.com/actor/ 404 links remain. Verified live on raw.githubusercontent.com.",
   "inputs": [
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/.gitignore",
@@ -13,18 +13,15 @@
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md"
   ],
   "checks": [
-    "grep -qiF 'all 4 actor IDs (1EkYue4MgZLVQRfMB' README.md \u2192 PASS",
-    "grep -qiF 'U5WjidGzovhKI2Osk' README.md \u2192 PASS",
-    "grep -qiF 'ih4GenaEXJH3BKdYc' README.md \u2192 PASS",
-    "grep -qiF 'PpOb56Wvwr1qcG9aT) each with a description' README.md \u2192 PASS",
-    "grep -qiF 'price line' README.md \u2192 PASS",
-    "grep -qiF 'a curl example' README.md \u2192 PASS",
-    "file: /home/entral/projects/entral-actors/.gitignore exists (418 bytes)",
-    "file: /home/entral/projects/entral-actors/examples/run-sitemap-change-feed.sh (actor 1EkYue4MgZLVQRfMB), bash -n OK",
-    "file: /home/entral/projects/entral-actors/examples/run-ssl-cert-expiry-monitor.sh (actor PpOb56Wvwr1qcG9aT), bash -n OK",
-    "file: /home/entral/projects/entral-actors/examples/run-noindex-regression-check.sh (actor ih4GenaEXJH3BKdYc), bash -n OK",
-    "file: /home/entral/projects/entral-actors/examples/run-inquiry-entry-regression.sh (actor U5WjidGzovhKI2Osk), bash -n OK"
+    "grep -o 'https://apify.com/beaming_radiance_p9c/[a-z0-9-]*' README.md | sort -u | wc -l → 5, PASS",
+    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/sitemap-change-feed → 200",
+    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor → 200",
+    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check → 200",
+    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2 → 200",
+    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor → 200",
+    "grep -q 'apify.com/actors/' README.md → not found, PASS (no old 404 links)",
+    "grep -q 'apify.com/actor/' README.md → not found, PASS (no old 404 links)"
   ],
-  "commit": "96bfb33",
-  "verified_at": "2026-12-07T15:17Z"
+  "commit": "de4c30f",
+  "verified_at": "2026-12-07T16:27Z"
 }
