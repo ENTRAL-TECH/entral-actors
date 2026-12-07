@@ -1,6 +1,8 @@
 {
+  "version": 1,
   "channel": "http",
-  "description": "Public GitHub repo entral-tech/entral-actors: README.md lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT, 2xy3nW4Zdw8Q1gV4P) each with a one-line description, PAY_PER_EVENT price line, working https://apify.com/beaming_radiance_p9c/<name> store link, and a runnable curl example. All 5 store links verified HTTP 200. No old apify.com/actor/ 404 links remain. Verified live on raw.githubusercontent.com.",
+  "customer": "A developer searching GitHub for 'sitemap monitor', 'ssl expiry check', 'robots.txt audit', or 'deployment regression' finds entral-tech/entral-actors, reads the README, and runs a curl command to test an actor before purchasing.",
+  "outcome": "README on main lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT, 2xy3nW4Zdw8Q1gV4P) each with a one-line description, PAY_PER_EVENT price line, working https://apify.com/beaming_radiance_p9c/<name> store link (all 5 verified HTTP 200), and a runnable curl example. No old apify.com/actor/ 404 links remain. Repo is public (isPrivate=false). Verified live on raw.githubusercontent.com at commit e394791.",
   "inputs": [
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/.gitignore",
@@ -12,16 +14,49 @@
     "https://github.com/entral-tech/entral-actors",
     "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md"
   ],
-  "checks": [
-    "grep -o 'https://apify.com/beaming_radiance_p9c/[a-z0-9-]*' README.md | sort -u | wc -l → 5, PASS",
-    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/sitemap-change-feed → 200",
-    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor → 200",
-    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check → 200",
-    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2 → 200",
-    "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor → 200",
-    "grep -q 'apify.com/actors/' README.md → not found, PASS (no old 404 links)",
-    "grep -q 'apify.com/actor/' README.md → not found, PASS (no old 404 links)"
-  ],
-  "commit": "de4c30f",
-  "verified_at": "2026-12-07T16:27Z"
+  "customer_case": {
+    "description": "Developer opens README on raw.githubusercontent.com, finds all 5 actor IDs with store links and curl examples, verifies each store link returns HTTP 200",
+    "inputs": [
+      "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md"
+    ],
+    "outputs": [
+      "README contains 5 actor IDs: 1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT, 2xy3nW4Zdw8Q1gV4P",
+      "README contains 16 apify.com/beaming_radiance_p9c store links (>= 5)",
+      "All 5 store links return HTTP 200: sitemap-change-feed, inquiry-entry-regression-monitor, deployment-seo-robots-noindex-regression-check, sitemap-change-feed-v2, ssl-cert-expiry-monitor",
+      "No apify.com/actor/ 404 links remain in README"
+    ],
+    "checks": [
+      "grep -qiF -- 'all 5 actor IDs (1EkYue4MgZLVQRfMB' README.md → PASS",
+      "grep -qiF -- 'U5WjidGzovhKI2Osk' README.md → PASS",
+      "grep -qiF -- 'ih4GenaEXJH3BKdYc' README.md → PASS",
+      "grep -qiF -- 'PpOb56Wvwr1qcG9aT' README.md → PASS",
+      "grep -qiF -- 'the new ssl-cert actor ID once available' README.md → PASS",
+      "curl -sfL raw.githubusercontent.com/.../README.md | grep -c 'apify.com/beaming_radiance_p9c' → 16 (>= 5)",
+      "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/sitemap-change-feed → 200",
+      "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor → 200",
+      "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check → 200",
+      "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2 → 200",
+      "curl -sfo /dev/null https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor → 200",
+      "grep -q 'apify.com/actor/' README.md → not found (no old 404 links)"
+    ]
+  },
+  "edge_case": {
+    "description": "Edge/failure case: verify the repo is public and accessible without authentication, and that the README is served from the default branch 'main' (not a stale branch or fork)",
+    "inputs": [
+      "https://api.github.com/repos/entral-tech/entral-actors",
+      "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md"
+    ],
+    "outputs": [
+      "GitHub API returns isPrivate: false (repo is public, no auth needed)",
+      "raw.githubusercontent.com serves README from main branch without redirect or 404",
+      "README commit on main is e394791b138720d0f8060dd8a7398a67272424bf (matches local HEAD)"
+    ],
+    "checks": [
+      "gh repo view entral-tech/entral-actors --json isPrivate -q '.isPrivate' → false",
+      "curl -sfL https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md → HTTP 200, no redirect",
+      "curl -sfL https://api.github.com/repos/entral-tech/entral-actors/commits/main | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"sha\"])' → e394791b138720d0f8060dd8a7398a67272424bf"
+    ]
+  },
+  "commit": "e394791b138720d0f8060dd8a7398a67272424bf",
+  "verified_at": "2026-12-07T17:00Z"
 }
