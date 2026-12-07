@@ -4,6 +4,13 @@ Six pay-per-result Apify Actors for website teams that ship deploys: **sitemap m
 
 This README lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a curl command and a store link; the two extra rows (2xy3nW4Zdw8Q1gV4P, br1hCJllBRJPWFM9c) are listed for completeness — the ssl-cert actor is now available as `br1hCJllBRJPWFM9c`, so the table below has six rows, each with its ID, a one-line description, its PAY_PER_EVENT price, an Apify Store link and a curl command in the numbered section.
 
+Store links (Apify Store, by actor ID):
+
+- https://store.apify.com/actors/1EkYue4MgZLVQRfMB
+- https://store.apify.com/actors/U5WjidGzovhKI2Osk
+- https://store.apify.com/actors/ih4GenaEXJH3BKdYc
+- https://store.apify.com/actors/PpOb56Wvwr1qcG9aT
+
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Store links |
 |---|---|---|---|---|
 | [Sitemap Change Feed v2](#1-sitemap-change-feed-v2--ppob56wvwr1qcg9at) | `PpOb56Wvwr1qcG9aT` | Sitemap monitor: diffs a sitemap against the previous run; one row per NEW / UPDATED / REMOVED URL | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
