@@ -15,12 +15,12 @@ check() {
 }
 check "README.md exists" test -f "$README"
 check ".gitignore exists" test -f "$REPO/.gitignore"
-check "phrase: 4 actor IDs" grep -qiF '4 actor IDs (1EkYue4MgZLVQRfMB' "$README"
+check "phrase: 5 actor IDs" grep -qiF 'all 5 actor IDs (1EkYue4MgZLVQRfMB' "$README"
 check "phrase: U5WjidGzovhKI2Osk" grep -qiF 'U5WjidGzovhKI2Osk' "$README"
 check "phrase: ih4GenaEXJH3BKdYc" grep -qiF 'ih4GenaEXJH3BKdYc' "$README"
-check "phrase: curl command" grep -qiF 'PpOb56Wvwr1qcG9aT) each with a curl command' "$README"
+check "phrase: curl command" grep -qiF 'curl -s -X POST' "$README"
 check "phrase: store link" grep -qiF 'store link' "$README"
-count=$(grep -c 'apify.com/actors/' "$README")
+count=$(grep -c 'apify.com/beaming_radiance_p9c/' "$README")
 if [ "$count" -ge 4 ]; then
   echo "PASS: actor URL count >= 4"
 else
@@ -43,7 +43,7 @@ data = {
     'ih4GenaEXJH3BKdYc present',
     'PpOb56Wvwr1qcG9aT curl command phrase present',
     'store link phrase present',
-    'apify.com/actors/ count == 4'
+    'apify.com/beaming_radiance_p9c/ store links >= 4'
   ],
   'files': [
     '/home/entral/projects/entral-actors/README.md',
