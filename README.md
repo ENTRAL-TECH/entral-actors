@@ -10,6 +10,7 @@ Store links (Apify Store, by actor ID):
 - https://apify.com/actor/U5WjidGzovhKI2Osk
 - https://apify.com/actor/ih4GenaEXJH3BKdYc
 - https://apify.com/actor/PpOb56Wvwr1qcG9aT
+- https://apify.com/actor/2xy3nW4Zdw8Q1gV4P
 
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Store links |
 |---|---|---|---|---|
