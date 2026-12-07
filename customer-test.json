@@ -1,0 +1,19 @@
+{
+  "channel": "http",
+  "description": "Public GitHub repo entral-tech/entral-actors: README.md lists all 4 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4GenaEXJH3BKdYc, PpOb56Wvwr1qcG9aT) each with a curl command and a store link; exactly 4 store.apify.com/actors/<id> URLs; .gitignore present. Verified live on the public raw URL.",
+  "inputs": [
+    "https://raw.githubusercontent.com/ENTRAL-TECH/entral-actors/main/README.md",
+    "https://github.com/ENTRAL-TECH/entral-actors"
+  ],
+  "outputs": [
+    "grep -qiF '4 actor IDs (1EkYue4MgZLVQRfMB' README.md \u2192 PASS",
+    "grep -qiF 'U5WjidGzovhKI2Osk' README.md \u2192 PASS",
+    "grep -qiF 'ih4GenaEXJH3BKdYc' README.md \u2192 PASS",
+    "grep -qiF 'PpOb56Wvwr1qcG9aT) each with a curl command' README.md \u2192 PASS",
+    "grep -qiF 'store link' README.md \u2192 PASS",
+    "grep -c 'apify.com/actors/' README.md \u2192 4 (exactly)",
+    "file: /home/entral/projects/entral-actors/.gitignore exists (418 bytes)"
+  ],
+  "verified_at": "2026-12-07T03:27Z",
+  "commit": "6213963"
+}
