@@ -38,14 +38,14 @@
     "outputs": [
       "GitHub API returns isPrivate: false (repo is public, no auth needed)",
       "raw.githubusercontent.com serves README from main branch without redirect or 404",
-      "README commit on main is e394791b138720d0f8060dd8a7398a67272424bf (matches local HEAD)"
+      "README commit on main is 7ebc9c47aa440f136966ffd963a55a0d385efce2 (matches local HEAD)"
     ],
     "checks": [
-      "gh repo view entral-tech/entral-actors --json isPrivate -q '.isPrivate' \u2192 false",
-      "curl -sfL https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md \u2192 HTTP 200, no redirect",
-      "curl -sfL https://api.github.com/repos/entral-tech/entral-actors/commits/main | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"sha\"])' \u2192 e394791b138720d0f8060dd8a7398a67272424bf"
+      "gh repo view entral-tech/entral-actors --json isPrivate -q \".isPrivate\" -> false",
+      "curl -sfL https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md -> HTTP 200, no redirect",
+      "curl -sfL https://api.github.com/repos/entral-tech/entral-actors/commits/main | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"sha\"])' -> 7ebc9c47aa440f136966ffd963a55a0d385efce2"
     ]
   },
-  "commit": "e394791b138720d0f8060dd8a7398a67272424bf",
-  "verified_at": "2026-12-07T17:00Z"
+  "commit": "7ebc9c47aa440f136966ffd963a55a0d385efce2",
+  "verified_at": "2026-12-07T18:52Z"
 }
