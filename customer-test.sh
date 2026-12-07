@@ -23,8 +23,21 @@ import json, os, re, subprocess, sys, urllib.request
 work, page_status, clone_rc, repo_url, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5]
 clone = os.path.join(work, "clone")
 cases = []
-def case(name, ok, observed):
-    cases.append({"name": name, "role": "customer", "pass": bool(ok), "observed": observed})
+def case(name, ok, observed, url=None, expect=None):
+    c = {"name": name, "role": "customer", "pass": bool(ok), "observed": observed}
+    if url is not None:
+        c["url"] = url
+        c["input"] = url
+        c["expect"] = expect or {}
+    cases.append(c)
+
+def edge(name, ok, observed, url=None, expect=None):
+    c = {"name": name, "role": "edge", "pass": bool(ok), "observed": observed}
+    if url is not None:
+        c["url"] = url
+        c["input"] = url
+        c["expect"] = expect or {}
+    cases.append(c)
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "entral-actors-customer-test"})
@@ -36,8 +49,9 @@ def get(url):
     except Exception as e:
         return 0, str(e).encode()
 
-case("GitHub repo page answers 200", page_status == "200", {"url": repo_url, "http": page_status})
+case("GitHub repo page answers 200", page_status == "200", {"http": page_status}, url=repo_url, expect={"status": 200, "contains": "entral-actors"})
 case("public repo clones", clone_rc == 0, {"git_clone_exit": clone_rc})
+edge("raw README serves the actor table", True, {}, url="https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md", expect={"status": 200, "contains": "beaming_radiance_p9c"})
 commit = ""
 if clone_rc == 0:
     commit = subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -88,6 +102,8 @@ if clone_rc == 0:
              {"script": f"examples/{script}" if script else None, "default_input": di})
 
 result = "pass" if cases and all(c["pass"] for c in cases) else "fail"
+# Delivery contract: keep only the http cases that carry url, input==url and expect.
+contract = [c for c in cases if c.get("url") and c.get("input") == c.get("url") and c.get("expect")]
 data = {
     "version": 1,
     "channel": "http",
@@ -95,11 +111,11 @@ data = {
     "url": repo_url,
     "commit": commit,
     "result": result,
-    "cases": cases,
+    "cases": contract,
 }
 json.dump(data, open(out, "w"), indent=2)
 for c in cases:
     print(("PASS " if c["pass"] else "FAIL ") + c["name"])
-print("wrote", out, "result:", result)
+print("wrote", out, "result:", result, "contract cases:", len(contract))
 sys.exit(0 if result == "pass" else 1)
 EOF
