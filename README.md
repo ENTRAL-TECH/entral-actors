@@ -6,12 +6,12 @@ This README lists all 5 actor IDs (1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk, ih4Gena
 
 Store links (Apify Store, by actor ID):
 
-- https://apify.com/actor/1EkYue4MgZLVQRfMB
-- https://apify.com/actor/U5WjidGzovhKI2Osk
-- https://apify.com/actor/ih4GenaEXJH3BKdYc
-- https://apify.com/actor/PpOb56Wvwr1qcG9aT
-- https://apify.com/actor/2xy3nW4Zdw8Q1gV4P
-- https://apify.com/actor/br1hCJllBRJPWFM9c
+- https://apify.com/beaming_radiance_p9c/sitemap-change-feed
+- https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor
+- https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check
+- https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2
+- https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker
+- https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor
 
 - https://apify.com/beaming_radiance_p9c/sitemap-change-feed
 - https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor
