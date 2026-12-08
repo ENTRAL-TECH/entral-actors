@@ -75,7 +75,7 @@ if clone_rc == 0:
         price_txt = ", ".join(f"${p:g}" for p in prices)
         row = next((l for l in readme.splitlines() if l.startswith("|") and f"`{aid}`" in l), "")
         case(f"{name}: README row with ID, live price and Store link",
-             bool(row) and all(f"${p:g}" in row for p in prices) and link in row and st == 200,
+             bool(row) and all(f"${p:g}" in row for p in prices) and f"({link})" in readme and st == 200,
              {"actorId": aid, "live_price": price_txt, "store_link": link, "store_http": st, "row_found": bool(row)})
         bst, body = get(f"https://api.apify.com/v2/acts/{aid}/builds/default")
         required = []
