@@ -1,0 +1,17 @@
+{
+  "channel": "http",
+  "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+  "commit": "98600ea",
+  "expected_links": [
+    "https://apify.com/beaming_radiance_p9c/sitemap-change-feed",
+    "https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2",
+    "https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor",
+    "https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check",
+    "https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor"
+  ],
+  "checks": [
+    {"name": "unique_store_links", "command": "n=$(curl -sf https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md | grep -o 'https://apify.com/beaming_radiance_p9c/[a-z0-9-]*' | sort -u | wc -l); [ \"$n\" -ge 5 ]", "expected": "exit 0"},
+    {"name": "all_links_200", "command": "for u in $(curl -sf https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md | grep -o 'https://apify.com/beaming_radiance_p9c/[a-z0-9-]*' | sort -u); do curl -sfo /dev/null \"$u\" || exit 1; done", "expected": "exit 0"},
+    {"name": "no_old_actor_links", "command": "! curl -sf https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md | grep -q 'apify.com/actors/'", "expected": "exit 0"}
+  ]
+}

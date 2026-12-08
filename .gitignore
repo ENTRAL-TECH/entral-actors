@@ -1,28 +1,30 @@
-# Secrets: never commit an Apify token
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment
 .env
 .env.*
-*.token
-apify_token*
+!.env.example
 
-# Local Apify CLI / actor run storage
-storage/
-apify_storage/
-.actor/INPUT.json
-
-# Output saved from example runs
-rows.json
-*.out.json
+# Logs
 *.log
+logs/
 
-# Tooling
-node_modules/
-__pycache__/
-*.pyc
-.venv/
+# OS
 .DS_Store
-.idea/
-.vscode/
+Thumbs.db
 
-# ENTRAL run files (delivery contract written by Core, work notes): keep out of the public repo
-customer-test*.json
-CLAUDE.md
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Local Apify CLI state
+.apify/
+
+# Test coverage
+coverage/

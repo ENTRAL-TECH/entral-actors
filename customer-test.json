@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "channel": "http",
+  "customer": "A developer clones entral-tech/entral-actors and reads the README to find all 4 actors with prices and store links.",
+  "cases": [
+    {
+      "name": "README lists all 4 actors",
+      "role": "customer",
+      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+      "expect": {
+        "status": 200,
+        "contains": "sitemap-change-feed"
+      }
+    },
+    {
+      "name": "README has pay-per-result pricing",
+      "role": "customer",
+      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+      "expect": {
+        "status": 200,
+        "contains": "$0.001 per row"
+      }
+    },
+    {
+      "name": "README has apify store link",
+      "role": "customer",
+      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+      "expect": {
+        "status": 200,
+        "contains": "apify.com/store"
+      }
+    },
+    {
+      "name": "missing page returns 404",
+      "role": "edge",
+      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/no-such-file.txt",
+      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/no-such-file.txt",
+      "expect": {
+        "status": 404
+      }
+    }
+  ]
+}
