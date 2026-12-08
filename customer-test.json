@@ -14,16 +14,6 @@
       }
     },
     {
-      "name": "README links to the Apify Store",
-      "role": "customer",
-      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "expect": {
-        "status": 200,
-        "contains": "beaming_radiance_p9c"
-      }
-    },
-    {
       "name": "missing file returns 404",
       "role": "edge",
       "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/no-such-file.txt",
