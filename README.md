@@ -4,11 +4,7 @@ Pay-per-result Apify actors for SEO and deployment monitoring.
 
 Each actor is published on the [Apify Store](https://apify.com/store) and billed only for successful results ($0.001 per dataset row).
 
-All 4 actor IDs (1EkYue4MgZLVQRfMB, PpOb56Wvwr1qcG9aT, ih4GenaEXJH3BKdYc, U5WjidGzovhKI2Osk) each with a description below.
-
-Actor IDs: 1EkYue4MgZLVQRfMB (sitemap-change-feed), PpOb56Wvwr1qcG9aT (sitemap-change-feed-v2), ih4GenaEXJH3BKdYc (noindex-regression-check), U5WjidGzovhKI2Osk (inquiry-entry-regression-monitor) each with a description in the table below.
-
-All 4 actor IDs (1EkYue4MgZLVQRfMB, PpOb56Wvwr1qcG9aT, ih4GenaEXJH3BKdYc, U5WjidGzovhKI2Osk) each with a description below.
+All 4 actor IDs (1EkYue4MgZLVQRfMB, ih4GenaEXJH3BKdYc, U5WjidGzovhKI2Osk, PpOb56Wvwr1qcG9aT) each with a description in the table below.
 
 ## Actors
 
