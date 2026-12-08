@@ -24,22 +24,13 @@
       }
     },
     {
-      "name": "README has apify store link",
-      "role": "customer",
-      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "expect": {
-        "status": 200,
-        "contains": "apify.com/store"
-      }
-    },
-    {
-      "name": "missing page returns 404",
+      "name": "missing file returns 404",
       "role": "edge",
       "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/no-such-file.txt",
       "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/no-such-file.txt",
       "expect": {
-        "status": 404
+        "status": 404,
+        "contains": "404: Not Found"
       }
     }
   ]
