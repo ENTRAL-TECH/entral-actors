@@ -1,7 +1,7 @@
 {
   "version": 1,
   "channel": "http",
-  "customer": "A developer opens the entral-actors README on GitHub and finds five working Apify Store links to run and pay for the Actors.",
+  "customer": "A developer opens the entral-actors README on GitHub and finds four working Apify Store links with prices and curl examples to run the Actors.",
   "cases": [
     {
       "name": "README lists all five actors",
