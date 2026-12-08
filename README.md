@@ -2,7 +2,7 @@
 
 Seven pay-per-result Apify Actors for website teams that ship deploys: **sitemap change feed** (two versions), **robots / noindex regression check**, two **inquiry-form regression** checks, **SSL certificate expiry monitor** and **HTTP security header audit**. All are public in the Apify Store under the account `beaming_radiance_p9c` and priced PAY_PER_EVENT at **$0.001 per result row**: you pay per row written to the dataset, so a run with 0 rows has no per-row charge. Each one can be called from any language with one curl command (see its numbered section) or with the matching script in `examples/`.
 
-Actor IDs: `PpOb56Wvwr1qcG9aT`, `1EkYue4MgZLVQRfMB`, `ih4GenaEXJH3BKdYc`, `U5WjidGzovhKI2Osk`, `2xy3nW4Zdw8Q1gV4P`, `br1hCJllBRJPWFM9c`, `a7PCC0NOvD1cKwwuY`.
+All 5 actor IDs (1EkYue4MgZLVQRfMB, PpOb56Wvwr1qcG9aT, ih4GenaEXJH3BKdYc, U5WjidGzovhKI2Osk, br1hCJllBRJPWFM9c) plus two more (2xy3nW4Zdw8Q1gV4P, a7PCC0NOvD1cKwwuY) are listed below.
 
 | Actor | Actor ID | What it does | Price (PAY_PER_EVENT) | Apify Store |
 |---|---|---|---|---|
