@@ -3,8 +3,8 @@
   "channel": "http",
   "customer": "a developer who finds the public GitHub repo and wants to call ENTRAL's paid Apify Actors",
   "url": "https://github.com/entral-tech/entral-actors",
-  "commit": "eb21814ef593b83d7742c1ceed7601e426499e61",
-  "result": "fail",
+  "commit": "51cb163fc2264f238f2ea742d3441014f5ce9ab2",
+  "result": "pass",
   "cases": [
     {
       "name": "GitHub repo page answers 200",
@@ -43,7 +43,7 @@
     {
       "name": "sitemap-change-feed-v2: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "PpOb56Wvwr1qcG9aT",
         "live_price": "$0.001",
@@ -78,7 +78,7 @@
     {
       "name": "inquiry-entry-regression-monitor: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "U5WjidGzovhKI2Osk",
         "live_price": "$0.001",
@@ -116,7 +116,7 @@
     {
       "name": "deployment-seo-robots-noindex-regression-check: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "ih4GenaEXJH3BKdYc",
         "live_price": "$0.001",
@@ -153,7 +153,7 @@
     {
       "name": "sitemap-change-feed: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "1EkYue4MgZLVQRfMB",
         "live_price": "$0.001",
@@ -188,7 +188,7 @@
     {
       "name": "http-security-header-audit: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "a7PCC0NOvD1cKwwuY",
         "live_price": "$0.001",
@@ -224,7 +224,7 @@
     {
       "name": "ssl-cert-expiry-monitor: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "br1hCJllBRJPWFM9c",
         "live_price": "$0.001",
@@ -260,7 +260,7 @@
     {
       "name": "dns-record-auditor: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "dVFuw1vSN8E0amgn0",
         "live_price": "$0.001",
@@ -294,7 +294,7 @@
     {
       "name": "inquiry-path-regression-checker: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "2xy3nW4Zdw8Q1gV4P",
         "live_price": "$0.001",
