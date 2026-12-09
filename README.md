@@ -132,3 +132,4 @@ check-repo.sh           # offline repo check: README rows, store links, curl com
 ## License
 
 MIT.
+Force raw cache refresh
