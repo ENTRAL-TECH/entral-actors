@@ -26,6 +26,7 @@ examples/run-sitemap-change-feed-v2.sh             # run the Actor, print datase
 | Inquiry Path Regression Checker | `2xy3nW4Zdw8Q1gV4P` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker) | [run-inquiry-path-regression-checker.sh](examples/run-inquiry-path-regression-checker.sh) |
 | SSL Certificate Expiry Monitor | `br1hCJllBRJPWFM9c` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor) | [run-ssl-cert-expiry-monitor.sh](examples/run-ssl-cert-expiry-monitor.sh) |
 | HTTP Security Header Audit | `a7PCC0NOvD1cKwwuY` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/http-security-header-audit) | [run-http-security-header-audit.sh](examples/run-http-security-header-audit.sh) |
+| DNS Record Auditor | `dVFuw1vSN8E0amgn0` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/dns-record-auditor) | [run-dns-record-auditor.sh](examples/run-dns-record-auditor.sh) |
 
 ## 1. Sitemap Change Feed v2 (`PpOb56Wvwr1qcG9aT`)
 
@@ -95,6 +96,16 @@ Audits HTTP security headers (CSP, HSTS, X-Frame-Options, etc.) on a set of page
 curl -s -X POST "$APIFY_API/v2/acts/a7PCC0NOvD1cKwwuY/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
   -d '{"urls":["https://www.redhat.com"]}'
+```
+
+## 8. DNS Record Auditor (`dVFuw1vSN8E0amgn0`)
+
+Audits DNS records (A, AAAA, MX, TXT, NS, CAA, etc.) for a set of domains. Input: `domains` (JSON array of domain names) or `domain` (a single domain). $0.001 per dataset row.
+
+```bash
+curl -s -X POST "$APIFY_API/v2/acts/dVFuw1vSN8E0amgn0/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"domains":["example.com"]}'
 ```
 
 ## Pricing
