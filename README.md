@@ -22,9 +22,9 @@ examples/run-sitemap-change-feed-v2.sh             # run the Actor, print datase
 | Sitemap Change Feed v2 | `PpOb56Wvwr1qcG9aT` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) | [run-sitemap-change-feed-v2.sh](examples/run-sitemap-change-feed-v2.sh) |
 | Sitemap Change Feed (v0.7) | `1EkYue4MgZLVQRfMB` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) | [run-sitemap-change-feed.sh](examples/run-sitemap-change-feed.sh) |
 | Robots / Noindex Regression Check | `ih4GenaEXJH3BKdYc` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) | [run-noindex-regression-check.sh](examples/run-noindex-regression-check.sh) |
-| Inquiry Entry Regression Monitor | `U5WjidGzovhKI2Osk` | $0.001 / row | store | [run-inquiry-entry-regression.sh](examples/run-inquiry-entry-regression.sh) |
-| Inquiry Path Regression Checker | `2xy3nW4Zdw8Q1gV4P` | $0.001 / row | store | [run-inquiry-path-regression-checker.sh](examples/run-inquiry-path-regression-checker.sh) |
-| SSL Certificate Expiry Monitor | `br1hCJllBRJPWFM9c` | $0.001 / row | store | [run-ssl-cert-expiry-monitor.sh](examples/run-ssl-cert-expiry-monitor.sh) |
+| Inquiry Entry Regression Monitor | `U5WjidGzovhKI2Osk` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) | [run-inquiry-entry-regression.sh](examples/run-inquiry-entry-regression.sh) |
+| Inquiry Path Regression Checker | `2xy3nW4Zdw8Q1gV4P` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker) | [run-inquiry-path-regression-checker.sh](examples/run-inquiry-path-regression-checker.sh) |
+| SSL Certificate Expiry Monitor | `br1hCJllBRJPWFM9c` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor) | [run-ssl-cert-expiry-monitor.sh](examples/run-ssl-cert-expiry-monitor.sh) |
 | HTTP Security Header Audit | `a7PCC0NOvD1cKwwuY` | $0.001 / row | [store](https://apify.com/beaming_radiance_p9c/http-security-header-audit) | [run-http-security-header-audit.sh](examples/run-http-security-header-audit.sh) |
 
 ## 1. Sitemap Change Feed v2 (`PpOb56Wvwr1qcG9aT`)
