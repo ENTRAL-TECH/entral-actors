@@ -19,14 +19,14 @@ examples/run-sitemap-change-feed-v2.sh             # run the Actor, print datase
 
 | Actor | Price | Example |
 |---|---|---|
-| Sitemap Change Feed v2 (`PpOb56Wvwr1qcG9aT`) | $0.001 / row | [run-sitemap-change-feed-v2.sh](examples/run-sitemap-change-feed-v2.sh) |
-| Sitemap Change Feed v0.7 (`1EkYue4MgZLVQRfMB`) | $0.001 / row | [run-sitemap-change-feed.sh](examples/run-sitemap-change-feed.sh) |
-| Robots / Noindex Regression Check (`ih4GenaEXJH3BKdYc`) | $0.001 / row | [run-noindex-regression-check.sh](examples/run-noindex-regression-check.sh) |
-| Inquiry Entry Regression Monitor (`U5WjidGzovhKI2Osk`) | $0.001 / row | [run-inquiry-entry-regression.sh](examples/run-inquiry-entry-regression.sh) |
-| Inquiry Path Regression Checker (`2xy3nW4Zdw8Q1gV4P`) | $0.001 / row | [run-inquiry-path-regression-checker.sh](examples/run-inquiry-path-regression-checker.sh) |
-| SSL Certificate Expiry Monitor (`br1hCJllBRJPWFM9c`) | $0.001 / row | [run-ssl-cert-expiry-monitor.sh](examples/run-ssl-cert-expiry-monitor.sh) |
-| HTTP Security Header Audit (`a7PCC0NOvD1cKwwuY`) | $0.001 / row | [run-http-security-header-audit.sh](examples/run-http-security-header-audit.sh) |
-| DNS Record Auditor (`dVFuw1vSN8E0amgn0`) | $0.001 / row | [run-dns-record-auditor.sh](examples/run-dns-record-auditor.sh) |
+| Sitemap Change Feed v2 (`PpOb56Wvwr1qcG9aT`) | $0.001 / row | [run-sitemap-change-feed-v2.sh](examples/run-sitemap-change-feed-v2.sh) | [Store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2) |
+| Sitemap Change Feed v0.7 (`1EkYue4MgZLVQRfMB`) | $0.001 / row | [run-sitemap-change-feed.sh](examples/run-sitemap-change-feed.sh) | [Store](https://apify.com/beaming_radiance_p9c/sitemap-change-feed) |
+| Robots / Noindex Regression Check (`ih4GenaEXJH3BKdYc`) | $0.001 / row | [run-noindex-regression-check.sh](examples/run-noindex-regression-check.sh) | [Store](https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check) |
+| Inquiry Entry Regression Monitor (`U5WjidGzovhKI2Osk`) | $0.001 / row | [run-inquiry-entry-regression.sh](examples/run-inquiry-entry-regression.sh) | [Store](https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor) |
+| Inquiry Path Regression Checker (`2xy3nW4Zdw8Q1gV4P`) | $0.001 / row | [run-inquiry-path-regression-checker.sh](examples/run-inquiry-path-regression-checker.sh) | [Store](https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker) |
+| SSL Certificate Expiry Monitor (`br1hCJllBRJPWFM9c`) | $0.001 / row | [run-ssl-cert-expiry-monitor.sh](examples/run-ssl-cert-expiry-monitor.sh) | [Store](https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor) |
+| HTTP Security Header Audit (`a7PCC0NOvD1cKwwuY`) | $0.001 / row | [run-http-security-header-audit.sh](examples/run-http-security-header-audit.sh) | [Store](https://apify.com/beaming_radiance_p9c/http-security-header-audit) |
+| DNS Record Auditor (`dVFuw1vSN8E0amgn0`) | $0.001 / row | [run-dns-record-auditor.sh](examples/run-dns-record-auditor.sh) | [Store](https://apify.com/beaming_radiance_p9c/dns-record-auditor) |
 
 ### Apify Store
 
