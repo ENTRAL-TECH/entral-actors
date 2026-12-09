@@ -87,6 +87,18 @@ if clone_rc == 0:
              bool(script) and f"/acts/{aid}/run-sync-get-dataset-items" in (dry.stdout if dry else "") and all(k in di for k in required),
              {"script": f"examples/{script}" if script else None, "default_input": di})
 
+
+# Edge case: raw README file URL (not the repo page) serves the actor table
+raw_url = "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md"
+rst, rbody = get(raw_url)
+rbody_str = rbody.decode("utf-8", "replace") if isinstance(rbody, bytes) else str(rbody)
+has_table = "Actor" in rbody_str and "Price" in rbody_str
+case("raw README on GitHub serves the actor table (edge: direct file URL, not repo page)",
+     rst == 200 and has_table,
+     {"url": raw_url, "http": rst, "contains_actor_table": has_table})
+# Override role to edge for the last case
+cases[-1]["role"] = "edge"
+
 result = "pass" if cases and all(c["pass"] for c in cases) else "fail"
 data = {
     "version": 1,
