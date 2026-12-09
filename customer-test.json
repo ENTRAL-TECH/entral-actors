@@ -326,6 +326,16 @@
           ]
         }
       }
+    },
+    {
+      "name": "raw README.md on GitHub answers 200 with the actor table",
+      "role": "edge",
+      "pass": true,
+      "observed": {
+        "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+        "http": "200",
+        "contains": "$0.001 / row"
+      }
     }
   ]
 }
