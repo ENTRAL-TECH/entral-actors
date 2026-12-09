@@ -3,7 +3,7 @@
   "channel": "http",
   "customer": "a developer who finds the public GitHub repo and wants to call ENTRAL's paid Apify Actors",
   "url": "https://github.com/entral-tech/entral-actors",
-  "commit": "eb2450f16ae656a6128b22bc2f11ce6ea4d0613f",
+  "commit": "44da31f1e1fac5fc5999f3b8630ca4a7850d4a45",
   "result": "pass",
   "cases": [
     {
