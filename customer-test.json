@@ -3,27 +3,338 @@
   "channel": "http",
   "customer": "a developer who finds the public GitHub repo and wants to call ENTRAL's paid Apify Actors",
   "url": "https://github.com/entral-tech/entral-actors",
-  "commit": "a830cafcf00ad3caac48eea5e6f4317872ed0d96",
+  "commit": "8e172dcf2137ce05ca231e2d74831b4c54993f42",
   "result": "pass",
   "cases": [
     {
       "name": "GitHub repo page answers 200",
       "role": "customer",
-      "input": "https://github.com/entral-tech/entral-actors",
-      "url": "https://github.com/entral-tech/entral-actors",
-      "expect": {
-        "status": 200,
-        "contains": "entral-actors"
+      "pass": true,
+      "observed": {
+        "url": "https://github.com/entral-tech/entral-actors",
+        "http": "200"
       }
     },
     {
-      "name": "raw README.md answers 200 with the actor table",
+      "name": "public repo clones",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "git_clone_exit": 0
+      }
+    },
+    {
+      "name": "Store shows paid Actors for beaming_radiance_p9c",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "paid": [
+          "sitemap-change-feed-v2",
+          "inquiry-entry-regression-monitor",
+          "deployment-seo-robots-noindex-regression-check",
+          "sitemap-change-feed",
+          "http-security-header-audit",
+          "ssl-cert-expiry-monitor",
+          "dns-record-auditor",
+          "inquiry-path-regression-checker"
+        ]
+      }
+    },
+    {
+      "name": "sitemap-change-feed-v2: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "PpOb56Wvwr1qcG9aT",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/sitemap-change-feed-v2",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "sitemap-change-feed-v2: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [
+          "targetUrl"
+        ],
+        "curl_body": "{\"targetUrl\":\"https://www.redhat.com/sitemap.xml\",\"snapshotKey\":\"my-site\"}"
+      }
+    },
+    {
+      "name": "sitemap-change-feed-v2: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-sitemap-change-feed-v2.sh",
+        "default_input": {
+          "targetUrl": "https://www.redhat.com/sitemap.xml",
+          "snapshotKey": "example"
+        }
+      }
+    },
+    {
+      "name": "inquiry-entry-regression-monitor: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "U5WjidGzovhKI2Osk",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/inquiry-entry-regression-monitor",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "inquiry-entry-regression-monitor: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [
+          "urls",
+          "cta"
+        ],
+        "curl_body": "{\"urls\":[\"https://httpbin.org/forms/post\"],\"cta\":\"Submit order\"}"
+      }
+    },
+    {
+      "name": "inquiry-entry-regression-monitor: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-inquiry-entry-regression.sh",
+        "default_input": {
+          "urls": [
+            "https://httpbin.org/forms/post"
+          ],
+          "cta": "Submit order"
+        }
+      }
+    },
+    {
+      "name": "deployment-seo-robots-noindex-regression-check: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "ih4GenaEXJH3BKdYc",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/deployment-seo-robots-noindex-regression-check",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "deployment-seo-robots-noindex-regression-check: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [
+          "criticalPages"
+        ],
+        "curl_body": "{\"criticalPages\":[\"https://www.redhat.com\"]}"
+      }
+    },
+    {
+      "name": "deployment-seo-robots-noindex-regression-check: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-noindex-regression-check.sh",
+        "default_input": {
+          "criticalPages": [
+            "https://www.redhat.com/en",
+            "https://www.redhat.com/en/about"
+          ]
+        }
+      }
+    },
+    {
+      "name": "sitemap-change-feed: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "1EkYue4MgZLVQRfMB",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/sitemap-change-feed",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "sitemap-change-feed: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [
+          "targetUrl"
+        ],
+        "curl_body": "{\"targetUrl\":\"https://www.redhat.com/sitemap.xml\",\"snapshotKey\":\"my-site\"}"
+      }
+    },
+    {
+      "name": "sitemap-change-feed: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-sitemap-change-feed.sh",
+        "default_input": {
+          "targetUrl": "https://www.redhat.com/sitemap.xml",
+          "snapshotKey": "example"
+        }
+      }
+    },
+    {
+      "name": "http-security-header-audit: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "a7PCC0NOvD1cKwwuY",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/http-security-header-audit",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "http-security-header-audit: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [
+          "urls"
+        ],
+        "curl_body": "{\"urls\":[\"https://www.redhat.com\"]}"
+      }
+    },
+    {
+      "name": "http-security-header-audit: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-http-security-header-audit.sh",
+        "default_input": {
+          "urls": [
+            "https://www.redhat.com"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ssl-cert-expiry-monitor: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "br1hCJllBRJPWFM9c",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/ssl-cert-expiry-monitor",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "ssl-cert-expiry-monitor: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [
+          "domains"
+        ],
+        "curl_body": "{\"domains\":[\"www.redhat.com\"]}"
+      }
+    },
+    {
+      "name": "ssl-cert-expiry-monitor: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-ssl-cert-expiry-monitor.sh",
+        "default_input": {
+          "domains": [
+            "www.redhat.com"
+          ]
+        }
+      }
+    },
+    {
+      "name": "dns-record-auditor: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "dVFuw1vSN8E0amgn0",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/dns-record-auditor",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "dns-record-auditor: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [],
+        "curl_body": "{\"domains\":[\"example.com\"]}"
+      }
+    },
+    {
+      "name": "dns-record-auditor: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-dns-record-auditor.sh",
+        "default_input": {
+          "domains": [
+            "example.com"
+          ]
+        }
+      }
+    },
+    {
+      "name": "inquiry-path-regression-checker: README row with ID, live price and Store link",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "actorId": "2xy3nW4Zdw8Q1gV4P",
+        "live_price": "$0.001",
+        "store_link": "https://apify.com/beaming_radiance_p9c/inquiry-path-regression-checker",
+        "store_http": 200,
+        "row_found": true
+      }
+    },
+    {
+      "name": "inquiry-path-regression-checker: README curl body has the live build's required fields",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "required": [
+          "urls"
+        ],
+        "curl_body": "{\"urls\":[\"https://httpbin.org/forms/post\"]}"
+      }
+    },
+    {
+      "name": "inquiry-path-regression-checker: examples script runs from the clone with valid input",
+      "role": "customer",
+      "pass": true,
+      "observed": {
+        "script": "examples/run-inquiry-path-regression-checker.sh",
+        "default_input": {
+          "urls": [
+            "https://www.redhat.com/contact"
+          ]
+        }
+      }
+    },
+    {
+      "name": "raw README on GitHub serves the actor table (edge: direct file URL, not repo page)",
       "role": "edge",
-      "input": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
-      "expect": {
-        "status": 200,
-        "contains": "$0.001 / row"
+      "pass": true,
+      "observed": {
+        "url": "https://raw.githubusercontent.com/entral-tech/entral-actors/main/README.md",
+        "http": 200,
+        "contains_actor_table": true
       }
     }
   ]
