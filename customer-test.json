@@ -3,8 +3,8 @@
   "channel": "http",
   "customer": "a developer who finds the public GitHub repo and wants to call ENTRAL's paid Apify Actors",
   "url": "https://github.com/entral-tech/entral-actors",
-  "commit": "e874e14cd5ae3030b644671a51ab07def7802d6d",
-  "result": "fail",
+  "commit": "eb2450f16ae656a6128b22bc2f11ce6ea4d0613f",
+  "result": "pass",
   "cases": [
     {
       "name": "GitHub repo page answers 200",
@@ -260,31 +260,35 @@
     {
       "name": "dns-record-auditor: README row with ID, live price and Store link",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "actorId": "dVFuw1vSN8E0amgn0",
         "live_price": "$0.001",
         "store_link": "https://apify.com/beaming_radiance_p9c/dns-record-auditor",
         "store_http": 200,
-        "row_found": false
+        "row_found": true
       }
     },
     {
       "name": "dns-record-auditor: README curl body has the live build's required fields",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
         "required": [],
-        "curl_body": null
+        "curl_body": "{\"domains\":[\"example.com\"]}"
       }
     },
     {
       "name": "dns-record-auditor: examples script runs from the clone with valid input",
       "role": "customer",
-      "pass": false,
+      "pass": true,
       "observed": {
-        "script": null,
-        "default_input": {}
+        "script": "examples/run-dns-record-auditor.sh",
+        "default_input": {
+          "domains": [
+            "example.com"
+          ]
+        }
       }
     },
     {

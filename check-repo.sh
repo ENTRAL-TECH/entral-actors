@@ -38,7 +38,7 @@ while IFS='|' read -r id name script field; do
 done <<< "$ACTORS"
 
 n=$(ls "$R"/examples/run-*.sh | wc -l)
-[ "$n" = 7 ] && ok "7 example scripts" || bad "7 example scripts (got $n)"
+[ "$n" = 8 ] && ok "8 example scripts" || bad "8 example scripts (got $n)"
 if git -C "$R" grep -qE 'apify_api_[A-Za-z0-9]{20,}' -- . 2>/dev/null; then bad "no Apify token committed"; else ok "no Apify token committed"; fi
 chk "offline test suite (tests/test_example.sh)" bash "$R/tests/test_example.sh"
 
